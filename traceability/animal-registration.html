@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Registration - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farm</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Report</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="farm-registration.html">Farm</a></li>
+                        <li><a href="animal-registration.html">Animal</a></li>
+                        <li><a href="animal-movement.html">Movement</a></li>
+                        <li><a href="productivity.html">Productivity</a></li>
+                        <li><a href="bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Animal Registration</h2>
+            
+            <div style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white; padding: 40px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: #FFDD00; margin-top: 0; font-size: 1.6rem; margin-bottom: 20px;">Individual Carabao Registration</h3>
+                <p style="margin: 0; line-height: 1.8; font-size: 1.1rem; opacity: 0.95;">Register each dairy carabao in your herd with complete identification, pedigree, and health information. This permanent record enables traceability, genetic improvement tracking, and participation in quality certification programs.</p>
+            </div>
+
+            <form id="animalRegistrationForm">
+                <h3 style="margin-top: 40px;">Farm Selection</h3>
+                
+                <div class="form-group">
+                    <label for="farmId">Select Farm: *</label>
+                    <select id="farmId" name="farmId" required>
+                        <option value="">Choose your registered farm</option>
+                        <option value="FARM001">Green Valley Dairy Farm - Nueva Ecija</option>
+                        <option value="FARM002">Sunrise Carabao Ranch - Batangas</option>
+                        <option value="FARM003">Mountain View Dairy - Laguna</option>
+                    </select>
+                </div>
+
+                <h3 style="margin-top: 40px;">Animal Identification</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="animalId">Animal ID / Ear Tag Number: *</label>
+                        <input type="text" id="animalId" name="animalId" required placeholder="e.g., PH-2024-001234">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animalName">Animal Name:</label>
+                        <input type="text" id="animalName" name="animalName" placeholder="Optional nickname">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="sex">Sex: *</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">Select</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Steer">Steer (Castrated Male)</option>
+                            <option value="Freemartin">Freemartin (Sterile Female)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="birthDate">Date of Birth: *</label>
+                        <input type="date" id="birthDate" name="birthDate" required>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Breed Information</h3>
+
+                <div class="form-group">
+                    <label for="breedComposition">Breed Composition: *</label>
+                    <select id="breedComposition" name="breedComposition" required>
+                        <option value="">Select Primary Breed</option>
+                        <option value="Philippine Carabao">Philippine Carabao (Native)</option>
+                        <option value="Bulgarian Murrah Cross">Bulgarian Murrah Cross</option>
+                        <option value="Italian Murrah Cross">Italian Murrah Cross</option>
+                        <option value="Riverine">Riverine Buffalo</option>
+                        <option value="Swamp">Swamp Buffalo</option>
+                        <option value="Other">Other/Unknown</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bloodPercentage">Blood Percentage (if crossbred):</label>
+                    <input type="text" id="bloodPercentage" name="bloodPercentage" placeholder="e.g., 50% Murrah, 50% Native">
+                </div>
+
+                <h3 style="margin-top: 40px;">Pedigree Information</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="sireId">Sire ID (Father):</label>
+                        <input type="text" id="sireId" name="sireId" placeholder="Father's ear tag number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="damId">Dam ID (Mother):</label>
+                        <input type="text" id="damId" name="damId" placeholder="Mother's ear tag number">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Physical Characteristics</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="birthWeight">Birth Weight (kg):</label>
+                        <input type="number" id="birthWeight" name="birthWeight" step="0.1" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentWeight">Current Weight (kg):</label>
+                        <input type="number" id="currentWeight" name="currentWeight" step="0.1" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hornShape">Horn Shape:</label>
+                        <select id="hornShape" name="hornShape">
+                            <option value="">Select</option>
+                            <option value="Curved">Curved (Normal)</option>
+                            <option value="Spiral">Spiral</option>
+                            <option value="Straight">Straight</option>
+                            <option value="Polled">Polled (No Horns)</option>
+                            <option value="Dehorned">Dehorned</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Production Status</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="productionStatus">Production Status:</label>
+                        <select id="productionStatus" name="productionStatus">
+                            <option value="">Select Status</option>
+                            <option value="Calf">Calf (0-12 months)</option>
+                            <option value="Growing">Growing (12-24 months)</option>
+                            <option value="Milking">Currently Milking</option>
+                            <option value="Drying">Dry Period</option>
+                            <option value="Pregnant">Pregnant (Not Milking)</option>
+                            <option value="Breeding">For Breeding Only</option>
+                            <option value="Retired">Retired from Production</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lactationNumber">Lactation Number:</label>
+                        <input type="number" id="lactationNumber" name="lactationNumber" min="0" placeholder="0 = Never calved">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="lastCalvingDate">Last Calving Date:</label>
+                    <input type="date" id="lastCalvingDate" name="lastCalvingDate">
+                </div>
+
+                <h3 style="margin-top: 40px;">Health Information</h3>
+
+                <div class="form-group">
+                    <label for="healthStatus">Current Health Status:</label>
+                    <select id="healthStatus" name="healthStatus">
+                        <option value="">Select Status</option>
+                        <option value="Healthy">Healthy</option>
+                        <option value="Under Treatment">Under Treatment</option>
+                        <option value="Quarantined">Quarantined</option>
+                        <option value="Recovered">Recovered</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="vaccinations">Vaccinations Received:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="vaccinations" value="FMD"> FMD (Foot-and-Mouth Disease)
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="vaccinations" value="Hemorrhagic Septicemia"> Hemorrhagic Septicemia
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="vaccinations" value="Brucellosis"> Brucellosis
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="vaccinations" value="Other"> Other
+                        </label>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Acquisition Information</h3>
+
+                <div class="form-group">
+                    <label for="acquisitionType">How was this animal acquired?: *</label>
+                    <select id="acquisitionType" name="acquisitionType" required>
+                        <option value="">Select</option>
+                        <option value="Born on Farm">Born on Farm</option>
+                        <option value="Purchased">Purchased</option>
+                        <option value="Government Program">Government Program</option>
+                        <option value="Donation">Donation</option>
+                        <option value="Exchange">Exchange/Trade</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Additional Notes:</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Any special characteristics, health history, or other relevant information..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn">Register Animal</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Reset Form</button>
+                </div>
+            </form>
+
+            <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; border-left: 5px solid #002456; margin-top: 40px;">
+                <h4 style="margin-top: 0; color: #002456;">Registering Multiple Animals?</h4>
+                <p style="margin: 0; line-height: 1.8;">If you need to register multiple animals at once, consider using our <a href="bulk-upload.html" style="color: #002456; font-weight: bold;">Movement</a> feature. You can download an Excel template, fill in all animal information, and upload the file to register many animals simultaneously.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+        <p>&copy; 2024 DA-PCC National Dairy Herd Improvement Program. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

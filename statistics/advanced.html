@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Analytics - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #1e3c72;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .filter-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    <li>
+                        <a href="#">Bull Info</a>
+                        <ul>
+                            <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                            <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                            <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                            <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                            <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                        </ul>
+                    </li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="best-farm.html">Best Farm</a></li>
+                        <li><a href="farm-report.html">Farm Report</a></li>
+                        <li><a href="advanced.html">Advanced Analytics</a></li>
+                        <li><a href="download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="../traceability/traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="../traceability/farm-registration.html">Farm</a></li>
+                        <li><a href="../traceability/animal-registration.html">Animal</a></li>
+                        <li><a href="../traceability/animal-movement.html">Movement</a></li>
+                        <li><a href="../traceability/productivity.html">Productivity</a></li>
+                        <li><a href="../traceability/bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Advanced Analytics</h2>
+            <p>Comprehensive analytics and predictive modeling for dairy carabao herd management optimization.</p>
+
+            <!-- Data Filters -->
+            <div class="filter-section">
+                <h3>Analysis Filters</h3>
+                <div class="filter-grid">
+                    <div class="form-group">
+                        <label for="farmFilter">Farm:</label>
+                        <select id="farmFilter">
+                            <option value="all">All Farms</option>
+                            <option value="sample" selected>Sample Dairy Farm</option>
+                            <option value="sunrise">Sunrise Dairy Farm</option>
+                            <option value="green">Green Valley Dairy</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="periodFilter">Time Period:</label>
+                        <select id="periodFilter">
+                            <option value="6m">Last 6 Months</option>
+                            <option value="12m" selected>Last 12 Months</option>
+                            <option value="24m">Last 24 Months</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="metricFilter">Primary Metric:</label>
+                        <select id="metricFilter">
+                            <option value="milk" selected>Milk Production</option>
+                            <option value="efficiency">Feed Efficiency</option>
+                            <option value="profitability">Profitability</option>
+                            <option value="sustainability">Sustainability Index</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Predictive Analytics -->
+        <div class="analytics-section">
+            <h2>Predictive Analytics Dashboard</h2>
+            <p>Machine learning-based predictions for herd performance and management recommendations</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Predicted Avg Milk (Next Month)</div>
+                    <div class="stat-value">19.2 kg</div>
+                    <small style="color: #22c55e;">↑ 3.8% from current</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Expected Calvings (Next 90 Days)</div>
+                    <div class="stat-value">24</div>
+                    <small style="color: #3b82f6;">Peak: Week of Mar 15</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Culling Recommendations</div>
+                    <div class="stat-value">6 cows</div>
+                    <small style="color: #ef4444;">Low performance/health</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Optimal Breeding Window</div>
+                    <div class="stat-value">18 cows</div>
+                    <small style="color: #22c55e;">Ready for breeding</small>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="predictionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Economic Analysis -->
+        <div class="analytics-section">
+            <h2>Economic Performance Analysis</h2>
+            <p>Detailed profitability metrics and cost-benefit analysis</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Revenue per Cow (Monthly)</div>
+                    <div class="stat-value">₱12,450</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Feed Cost per Liter</div>
+                    <div class="stat-value">₱18.50</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Profit Margin</div>
+                    <div class="stat-value">42.3%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">ROI (Annual)</div>
+                    <div class="stat-value">28.5%</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="economicChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Feed Efficiency Analysis -->
+        <div class="analytics-section">
+            <h2>Feed Efficiency & Nutrition Optimization</h2>
+            <p>Analysis of feed conversion ratios and nutritional performance metrics</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Feed Conversion Ratio</div>
+                    <div class="stat-value">1.28</div>
+                    <small style="color: #22c55e;">Excellent (Target: < 1.5)</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Dry Matter Intake (avg)</div>
+                    <div class="stat-value">23.5 kg</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Feed Efficiency Index</div>
+                    <div class="stat-value">128</div>
+                    <small style="color: #22c55e;">↑ 8% vs. baseline</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Milk per kg Feed</div>
+                    <div class="stat-value">1.57 kg</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="feedEfficiencyChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Genetic Progress Tracking -->
+        <div class="analytics-section">
+            <h2>Genetic Progress Tracking</h2>
+            <p>Long-term genetic merit trends and breeding program effectiveness</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Genetic Merit Index (Current)</div>
+                    <div class="stat-value">142</div>
+                    <small style="color: #22c55e;">National Avg: 128</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Annual Genetic Gain</div>
+                    <div class="stat-value">+4.2 pts</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Inbreeding Coefficient</div>
+                    <div class="stat-value">3.8%</div>
+                    <small style="color: #22c55e;">Within safe range (< 6%)</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Breeding Program Score</div>
+                    <div class="stat-value">87/100</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="geneticProgressChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Health & Welfare Analytics -->
+        <div class="analytics-section">
+            <h2>Health & Welfare Analytics</h2>
+            <p>Comprehensive health monitoring and disease risk assessment</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Herd Health Score</div>
+                    <div class="stat-value">92/100</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Disease Incidence Rate</div>
+                    <div class="stat-value">2.3%</div>
+                    <small style="color: #22c55e;">↓ 1.2% vs. last quarter</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg. SCC (Herd)</div>
+                    <div class="stat-value">165k</div>
+                    <small style="color: #22c55e;">Excellent quality</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Treatment Cost/Cow/Month</div>
+                    <div class="stat-value">₱285</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="healthChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Environmental Impact -->
+        <div class="analytics-section">
+            <h2>Environmental Sustainability Metrics</h2>
+            <p>Carbon footprint, resource efficiency, and sustainability indicators</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Carbon Footprint (kg CO2e/kg milk)</div>
+                    <div class="stat-value">0.95</div>
+                    <small style="color: #22c55e;">Below industry avg (1.2)</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Water Usage (L/kg milk)</div>
+                    <div class="stat-value">8.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Sustainability Index</div>
+                    <div class="stat-value">78/100</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Waste Recycling Rate</div>
+                    <div class="stat-value">85%</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="sustainabilityChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Benchmarking Analysis -->
+        <div class="analytics-section">
+            <h2>Multi-Dimensional Benchmarking</h2>
+            <p>Comparative performance analysis across multiple metrics</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Your Farm</th>
+                        <th>Top 10%</th>
+                        <th>National Avg</th>
+                        <th>Percentile Rank</th>
+                        <th>Improvement Potential</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Milk Production (kg/cow/day)</td>
+                        <td>18.5</td>
+                        <td>22.5</td>
+                        <td>12.5</td>
+                        <td>82nd</td>
+                        <td style="color: #22c55e;">+21.6% to top 10%</td>
+                    </tr>
+                    <tr>
+                        <td>Feed Efficiency (FCR)</td>
+                        <td>1.28</td>
+                        <td>1.15</td>
+                        <td>1.45</td>
+                        <td>88th</td>
+                        <td style="color: #22c55e;">+10.2% to top 10%</td>
+                    </tr>
+                    <tr>
+                        <td>Reproduction (Days Open)</td>
+                        <td>112</td>
+                        <td>95</td>
+                        <td>145</td>
+                        <td>79th</td>
+                        <td style="color: #22c55e;">-15.2% to top 10%</td>
+                    </tr>
+                    <tr>
+                        <td>Milk Quality (SCC)</td>
+                        <td>165k</td>
+                        <td>125k</td>
+                        <td>280k</td>
+                        <td>85th</td>
+                        <td style="color: #22c55e;">-24.2% to top 10%</td>
+                    </tr>
+                    <tr>
+                        <td>Economic (Profit Margin %)</td>
+                        <td>42.3%</td>
+                        <td>52.8%</td>
+                        <td>28.5%</td>
+                        <td>76th</td>
+                        <td style="color: #22c55e;">+24.8% to top 10%</td>
+                    </tr>
+                    <tr>
+                        <td>Sustainability Index</td>
+                        <td>78</td>
+                        <td>92</td>
+                        <td>65</td>
+                        <td>73rd</td>
+                        <td style="color: #22c55e;">+17.9% to top 10%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- AI Recommendations -->
+        <div class="analytics-section">
+            <h2>AI-Powered Recommendations</h2>
+            <p>Data-driven suggestions for herd management optimization</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>🎯 Priority Action: Improve Feed Efficiency</h3>
+                    <p><strong>Potential Impact:</strong> +₱1,250/cow/month</p>
+                    <p>Analysis shows 12 cows with FCR > 1.5. Consider:</p>
+                    <ul>
+                        <li>Ration reformulation for low performers</li>
+                        <li>Increase forage quality in diet</li>
+                        <li>Evaluate for metabolic disorders</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Estimated ROI:</strong> 3.2:1 within 6 months</p>
+                </div>
+
+                <div class="card">
+                    <h3>🐄 Breeding Opportunity</h3>
+                    <p><strong>High-Value Matings Available</strong></p>
+                    <p>18 cows are optimal for breeding with new genomic bulls:</p>
+                    <ul>
+                        <li>Expected genetic gain: +15.2 points/generation</li>
+                        <li>Projected milk increase: +280 kg/lactation</li>
+                        <li>Consider bulls: Future Star, Rising Sun</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💰 Economic Optimization</h3>
+                    <p><strong>Cost Reduction Opportunities</strong></p>
+                    <p>Analysis identifies potential savings:</p>
+                    <ul>
+                        <li>Feed cost: -₱8,400/month (bulk purchasing)</li>
+                        <li>Health costs: -₱3,200/month (preventive program)</li>
+                        <li>Labor efficiency: +12% (workflow optimization)</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Total Monthly Savings:</strong> ₱11,600</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/advanced-analytics.js"></script>
+
+    <!-- PDF Download Section -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 0; margin-top: 50px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white; margin-bottom: 15px; font-size: 28px;">📊 Download Advanced Analytics Report</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-size: 16px;">
+                Generate a comprehensive PDF report with all statistical analyses and visualizations
+            </p>
+            <button onclick="downloadAdvancedPDFReport()" style="
+                background: white;
+                color: #667eea;
+                border: none;
+                padding: 15px 40px;
+                font-size: 18px;
+                font-weight: 600;
+                border-radius: 50px;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                transition: all 0.3s;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2)'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Advanced Report (PDF)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadAdvancedPDFReport() {
+            // In a real implementation, this would generate a PDF with all advanced analytics data
+            const reportData = {
+                reportDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                sections: [
+                    'Genetic Trends Analysis',
+                    'Lactation Curve Modeling',
+                    'Breeding Value Predictions',
+                    'Health Risk Assessment',
+                    'Economic Efficiency Analysis'
+                ],
+                dataCoverage: {
+                    totalFarms: '150',
+                    totalAnimals: '2,500',
+                    dataPoints: '26,000'
+                }
+            };
+            
+            alert('Advanced Analytics PDF Report Generation\n\n' +
+                  'Report Date: ' + reportData.reportDate + '\n\n' +
+                  'Report Sections:\n' +
+                  '1. ' + reportData.sections[0] + '\n' +
+                  '2. ' + reportData.sections[1] + '\n' +
+                  '3. ' + reportData.sections[2] + '\n' +
+                  '4. ' + reportData.sections[3] + '\n' +
+                  '5. ' + reportData.sections[4] + '\n\n' +
+                  'Data Coverage:\n' +
+                  'Total Farms: ' + reportData.dataCoverage.totalFarms + '\n' +
+                  'Total Animals: ' + reportData.dataCoverage.totalAnimals + '\n' +
+                  'Data Points: ' + reportData.dataCoverage.dataPoints + '\n\n' +
+                  'PDF download will begin shortly...');
+            
+            // Simulate PDF download
+            console.log('Generating advanced analytics PDF report with data:', reportData);
+        }
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../about/about-ndhi.html">About</a>
+                <a href="../about/policy.html">Privacy Policy</a>
+                <a href="../community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DA-PCC NDHI - National Dairy Carabao Herd Improvement System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="index.html" class="logo">
+                    <img src="icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="about/history.html">History</a></li>
+                        <li><a href="about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="statistics/best-farm.html">Best Farms</a></li>
+                        <li><a href="statistics/farm-report.html">Farm Analytics</a></li>
+                        <li><a href="statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability/traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="traceability/farm-registration.html">Farm</a></li>
+                        <li><a href="traceability/animal-registration.html">Animal</a></li>
+                        <li><a href="traceability/animal-movement.html">Movement</a></li>
+                        <li><a href="traceability/productivity.html">Productivity</a></li>
+                        <li><a href="traceability/bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h2>Welcome to DA-PCC NDHI System</h2>
+        <p>Improving dairy carabao herd genetics and productivity through comprehensive data management and analysis</p>
+        <a href="about/about-ndhi.html" class="btn">Learn More</a>
+    </section>
+
+    <div class="container">
+        <div class="cards">
+            <div class="card">
+                <h3>About NDHI</h3>
+                <p>Learn about our mission to improve dairy carabao herd genetics and productivity through comprehensive monitoring and evaluation programs.</p>
+                <a href="about/about-ndhi.html" class="btn">Read More</a>
+            </div>
+            <div class="card">
+                <h3>Bull Information</h3>
+                <p>Access detailed information about breeding bulls, including genetic evaluations, performance data, and young bull prospects.</p>
+                <a href="bull-info/bull-search.html" class="btn">Search Bulls</a>
+            </div>
+            <div class="card">
+                <h3>Farm Statistics</h3>
+                <p>View comprehensive statistics on top-performing dairy carabao farms and access detailed production reports.</p>
+                <a href="statistics/best-farm.html" class="btn">View Statistics</a>
+            </div>
+        </div>
+
+        <!-- NDHI Statistics Section -->
+        <div class="content" style="margin-top: 40px;">
+            <h2>NDHI Program Statistics</h2>
+            <p>Track the progress of the National Dairy Carabao Herd Improvement program through key performance indicators.</p>
+
+            <div class="cards">
+                <div class="card" style="text-align: center;">
+                    <h3 style="color: #FFDD00; font-size: 2.5rem; margin-bottom: 5px;">1,250</h3>
+                    <p style="margin: 0; font-weight: 600; color: #666;">Participating Farms</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #999;">+64 from last year</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3 style="color: #FFDD00; font-size: 2.5rem; margin-bottom: 5px;">15,420</h3>
+                    <p style="margin: 0; font-weight: 600; color: #666;">Registered Cows</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #999;">Active in testing program</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <h3 style="color: #FFDD00; font-size: 2.5rem; margin-bottom: 5px;">1,704</h3>
+                    <p style="margin: 0; font-weight: 600; color: #666;">Avg. Liters/Lactation</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem; color: #999;">+42% since 2015</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(500px, 1fr)); gap: 30px; margin-top: 40px;">
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #002456; margin-bottom: 20px;">Milk Production Trends</h3>
+                    <canvas id="milkProductionChart" style="max-height: 300px;"></canvas>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #002456; margin-bottom: 20px;">Genetic Merit Progress</h3>
+                    <canvas id="geneticMeritChart" style="max-height: 300px;"></canvas>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #002456; margin-bottom: 20px;">Program Participation Growth</h3>
+                    <canvas id="participationChart" style="max-height: 300px;"></canvas>
+                </div>
+                
+                <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                    <h3 style="color: #002456; margin-bottom: 20px;">Milk Quality Improvement</h3>
+                    <canvas id="milkQualityChart" style="max-height: 300px;"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="card">
+                <h3>About NDHI</h3>
+                <p>Learn about our mission to improve dairy carabao herd genetics and productivity through comprehensive monitoring and evaluation programs.</p>
+                <a href="about/about-ndhi.html" class="btn">Read More</a>
+            </div>
+            <div class="card">
+                <h3>Bull Information</h3>
+                <p>Access detailed information about breeding bulls, including genetic evaluations, performance data, and young bull prospects.</p>
+                <a href="bull-info/bull-search.html" class="btn">Search Bulls</a>
+            </div>
+            <div class="card">
+                <h3>Farm Statistics</h3>
+                <p>View comprehensive statistics on top-performing dairy carabao farms and access detailed production reports.</p>
+                <a href="statistics/best-farm.html" class="btn">View Statistics</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <h2>Why Choose NDHI?</h2>
+            <p>The National Dairy Carabao Herd Improvement (NDHI) System is a comprehensive program designed to enhance dairy carabao farming through systematic data collection, analysis, and genetic improvement strategies.</p>
+            
+            <h3>Our Services</h3>
+            <ul style="line-height: 2;">
+                <li>Comprehensive herd performance testing and evaluation</li>
+                <li>Genetic evaluation and breeding recommendations</li>
+                <li>Production records and milk quality analysis</li>
+                <li>Farm management support and consulting</li>
+                <li>Educational programs and training for dairy carabao farmers</li>
+                <li>Data management and reporting systems</li>
+            </ul>
+
+            <h3>Key Benefits</h3>
+            <ul style="line-height: 2;">
+                <li>Improved milk production and quality</li>
+                <li>Better breeding decisions through genetic data</li>
+                <li>Enhanced farm profitability</li>
+                <li>Access to superior breeding bulls</li>
+                <li>Comprehensive farm performance monitoring</li>
+                <li>Community support and knowledge sharing</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="about/about-ndhi.html">About</a>
+                <a href="about/policy.html">Privacy Policy</a>
+                <a href="community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>

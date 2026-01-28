@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Registration - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .mode-btn {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 12px 30px;
+            margin: 0 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .mode-btn:hover {
+            border-color: #2c5f2d;
+            color: #2c5f2d;
+        }
+        .mode-btn.active {
+            background: #2c5f2d;
+            color: white;
+            border-color: #2c5f2d;
+        }
+        .search-result-card {
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .search-result-card:hover {
+            border-color: #2c5f2d;
+            box-shadow: 0 2px 8px rgba(44, 95, 45, 0.2);
+        }
+        .search-result-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c5f2d;
+        }
+        .search-result-card p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farm</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Report</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="farm-registration.html">Farm</a></li>
+                        <li><a href="animal-registration.html">Animal</a></li>
+                        <li><a href="animal-movement.html">Movement</a></li>
+                        <li><a href="productivity.html">Productivity</a></li>
+                        <li><a href="bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Farm Registration</h2>
+            
+            <div style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white; padding: 40px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: #FFDD00; margin-top: 0; font-size: 1.6rem; margin-bottom: 20px;">Join the NDHI Traceability System</h3>
+                <p style="margin: 0; line-height: 1.8; font-size: 1.1rem; opacity: 0.95;">Register your dairy carabao farm to participate in the National Dairy Herd Improvement program. Farm registration is the first step to accessing genetic improvement services, quality certification, market premium pricing, and comprehensive herd management tools.</p>
+            </div>
+
+            <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; border-left: 5px solid #002456; margin-bottom: 40px;">
+                <h4 style="color: #002456; margin-top: 0;">Benefits of Registration:</h4>
+                <ul style="margin: 0; padding-left: 25px; line-height: 2;">
+                    <li>Access to DA-PCC breeding services and genetic improvement programs</li>
+                    <li>Eligibility for premium pricing and certified dairy product markets</li>
+                    <li>Government support and agricultural loan opportunities</li>
+                    <li>Technical assistance and veterinary services</li>
+                    <li>Participation in cooperative marketing and bulk sales</li>
+                </ul>
+            </div>
+
+            <!-- Mode Selection -->
+            <div style="margin: 30px 0; text-align: center;">
+                <button type="button" class="mode-btn active" id="newModeBtn" onclick="switchMode('new')">📝 New Registration</button>
+                <button type="button" class="mode-btn" id="updateModeBtn" onclick="switchMode('update')">✏️ Update Existing</button>
+            </div>
+
+            <!-- Search Section for Update Mode -->
+            <div id="searchSection" style="display: none; background: #fff3cd; padding: 25px; border-radius: 8px; margin-bottom: 30px; border: 2px solid #ffc107;">
+                <h3 style="margin-top: 0; color: #856404;">🔍 Search Farm to Update</h3>
+                <div style="display: flex; gap: 15px; align-items: end;">
+                    <div style="flex: 1;">
+                        <label for="searchFarmId" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Farm ID:</label>
+                        <input type="text" id="searchFarmId" placeholder="FARM-2024-001" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <div style="flex: 1;">
+                        <label for="searchFarmName" style="display: block; margin-bottom: 8px; font-weight: 600; color: #333;">Farm Name:</label>
+                        <input type="text" id="searchFarmName" placeholder="Enter farm name" style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px;">
+                    </div>
+                    <button type="button" onclick="searchFarm()" style="background: #28a745; color: white; border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-weight: 600; white-space: nowrap;">Search</button>
+                </div>
+                <div id="searchResults" style="margin-top: 20px; display: none;">
+                    <h4 style="color: #856404; margin-bottom: 15px;">Search Results:</h4>
+                    <div id="searchResultsList"></div>
+                </div>
+            </div>
+
+            <form id="farmRegistrationForm">
+                <h3 style="margin-top: 40px;"><span id="formModeTitle">New</span> Farm Information</h3>
+                
+                <div class="form-group">
+                    <label for="farmName">Farm Name: *</label>
+                    <input type="text" id="farmName" name="farmName" required placeholder="Enter farm name">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name: *</label>
+                        <input type="text" id="ownerName" name="ownerName" required placeholder="Enter owner name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number: *</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required placeholder="+63 XXX XXX XXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" placeholder="email@example.com">
+                </div>
+
+                <h3 style="margin-top: 40px;">Farm Location</h3>
+
+                <div class="form-group">
+                    <label for="address">Complete Address: *</label>
+                    <textarea id="address" name="address" rows="3" required placeholder="Barangay, Street, House Number"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="province">Province: *</label>
+                        <select id="province" name="province" required>
+                            <option value="">Select Province</option>
+                            <option value="Batangas">Batangas</option>
+                            <option value="Laguna">Laguna</option>
+                            <option value="Quezon">Quezon</option>
+                            <option value="Cavite">Cavite</option>
+                            <option value="Rizal">Rizal</option>
+                            <option value="Bulacan">Bulacan</option>
+                            <option value="Pampanga">Pampanga</option>
+                            <option value="Nueva Ecija">Nueva Ecija</option>
+                            <option value="Tarlac">Tarlac</option>
+                            <option value="Pangasinan">Pangasinan</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region">Region: *</label>
+                        <select id="region" name="region" required>
+                            <option value="">Select Region</option>
+                            <option value="Region I - Ilocos Region">Region I - Ilocos Region</option>
+                            <option value="Region II - Cagayan Valley">Region II - Cagayan Valley</option>
+                            <option value="Region III - Central Luzon">Region III - Central Luzon</option>
+                            <option value="Region IV-A - CALABARZON">Region IV-A - CALABARZON</option>
+                            <option value="Region IV-B - MIMAROPA">Region IV-B - MIMAROPA</option>
+                            <option value="Region V - Bicol Region">Region V - Bicol Region</option>
+                            <option value="Region VI - Western Visayas">Region VI - Western Visayas</option>
+                            <option value="Region VII - Central Visayas">Region VII - Central Visayas</option>
+                            <option value="Region VIII - Eastern Visayas">Region VIII - Eastern Visayas</option>
+                            <option value="Region IX - Zamboanga Peninsula">Region IX - Zamboanga Peninsula</option>
+                            <option value="Region X - Northern Mindanao">Region X - Northern Mindanao</option>
+                            <option value="Region XI - Davao Region">Region XI - Davao Region</option>
+                            <option value="Region XII - SOCCSKSARGEN">Region XII - SOCCSKSARGEN</option>
+                            <option value="NCR - National Capital Region">NCR - National Capital Region</option>
+                            <option value="CAR - Cordillera Administrative Region">CAR - Cordillera Administrative Region</option>
+                            <option value="BARMM - Bangsamoro Autonomous Region">BARMM - Bangsamoro Autonomous Region</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Farm Type & Facilities</h3>
+
+                <div class="form-group">
+                    <label for="farmingType">Farming Type: *</label>
+                    <select id="farmingType" name="farmingType" required>
+                        <option value="">Select Type</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Semi-commercial">Semi-commercial</option>
+                        <option value="Smallholder">Smallholder</option>
+                        <option value="Cooperative">Cooperative</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="facilities">Farm Facilities:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Milking Parlor"> Milking Parlor
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Cooling Tank"> Cooling Tank
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Feed Storage"> Feed Storage
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Water System"> Water System
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience">Years of Dairy Farming Experience: *</label>
+                    <input type="number" id="experience" name="experience" required min="0" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Comments:</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Any additional information about your farm..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: start; gap: 10px; font-weight: normal;">
+                        <input type="checkbox" name="terms" required>
+                        <span>I agree to participate in the NDHI program and provide accurate herd data for genetic improvement and traceability purposes. *</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn" id="submitBtn">Submit Registration</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Reset Form</button>
+                </div>
+            </form>
+
+            <div style="background: #fff3cd; padding: 25px; border-radius: 8px; margin-top: 40px; border-left: 5px solid #FFDD00;">
+                <h4 style="margin-top: 0; color: #002456;">Required Documents for Verification:</h4>
+                <ul style="margin: 0; padding-left: 25px; line-height: 2;">
+                    <li>Valid ID of farm owner</li>
+                    <li>Land title or lease agreement</li>
+                    <li>Barangay clearance</li>
+                    <li>Veterinary health certificate (if available)</li>
+                    <li>Recent photos of farm facilities</li>
+                </ul>
+                <p style="margin-top: 15px; margin-bottom: 0;"><strong>Note:</strong> DA-PCC staff will conduct an on-site verification visit within 2-3 weeks of registration.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p style="margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+        <p>&copy; 2024 DA-PCC National Dairy Herd Improvement Program. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+    <script>
+        let currentMode = 'new';
+        let selectedFarmData = null;
+
+        // Sample farm database for demonstration
+        const farmDatabase = [
+            {
+                id: 'FARM-2024-001',
+                farmName: 'Green Valley Dairy Farm',
+                ownerName: 'Juan Dela Cruz',
+                contactNumber: '+63 917 123 4567',
+                email: 'juan@greenvalley.com',
+                address: 'Barangay San Jose, Main Road',
+                province: 'Batangas',
+                municipality: 'Lipa City',
+                barangay: 'San Jose',
+                farmSize: '5.5',
+                totalAnimals: '25',
+                housingType: 'Semi-Intensive',
+                feedingSystem: 'Mixed'
+            },
+            {
+                id: 'FARM-2024-002',
+                farmName: 'Sunrise Carabao Ranch',
+                ownerName: 'Maria Santos',
+                contactNumber: '+63 918 234 5678',
+                email: 'maria@sunrise.com',
+                address: 'Sitio Malaya, Barangay Cruz',
+                province: 'Laguna',
+                municipality: 'Los Baños',
+                barangay: 'Cruz',
+                farmSize: '8.2',
+                totalAnimals: '42',
+                housingType: 'Intensive',
+                feedingSystem: 'Concentrate'
+            },
+            {
+                id: 'FARM-2024-003',
+                farmName: 'Golden Fields Dairy',
+                ownerName: 'Pedro Reyes',
+                contactNumber: '+63 919 345 6789',
+                email: 'pedro@goldenfields.ph',
+                address: 'Purok 3, Barangay Poblacion',
+                province: 'Quezon',
+                municipality: 'Lucena City',
+                barangay: 'Poblacion',
+                farmSize: '12.0',
+                totalAnimals: '68',
+                housingType: 'Intensive',
+                feedingSystem: 'Mixed'
+            }
+        ];
+
+        function switchMode(mode) {
+            currentMode = mode;
+            const newBtn = document.getElementById('newModeBtn');
+            const updateBtn = document.getElementById('updateModeBtn');
+            const searchSection = document.getElementById('searchSection');
+            const submitBtn = document.getElementById('submitBtn');
+            const formModeTitle = document.getElementById('formModeTitle');
+
+            if (mode === 'new') {
+                newBtn.classList.add('active');
+                updateBtn.classList.remove('active');
+                searchSection.style.display = 'none';
+                submitBtn.textContent = 'Register Farm';
+                formModeTitle.textContent = 'New';
+                clearForm();
+                selectedFarmData = null;
+            } else {
+                newBtn.classList.remove('active');
+                updateBtn.classList.add('active');
+                searchSection.style.display = 'block';
+                submitBtn.textContent = 'Update Farm';
+                formModeTitle.textContent = 'Update';
+            }
+        }
+
+        function searchFarm() {
+            const searchId = document.getElementById('searchFarmId').value.trim().toUpperCase();
+            const searchName = document.getElementById('searchFarmName').value.trim().toLowerCase();
+            
+            if (!searchId && !searchName) {
+                alert('Please enter Farm ID or Farm Name to search.');
+                return;
+            }
+
+            const results = farmDatabase.filter(farm => {
+                const matchId = searchId ? farm.id.includes(searchId) : true;
+                const matchName = searchName ? farm.farmName.toLowerCase().includes(searchName) : true;
+                return matchId && matchName;
+            });
+
+            displaySearchResults(results);
+        }
+
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('searchResults');
+            const searchResultsList = document.getElementById('searchResultsList');
+
+            if (results.length === 0) {
+                searchResultsList.innerHTML = '<p style="color: #856404; padding: 15px; background: white; border-radius: 5px;">No farms found. Please try different search criteria.</p>';
+                searchResults.style.display = 'block';
+                return;
+            }
+
+            searchResultsList.innerHTML = results.map(farm => `
+                <div class="search-result-card" onclick='loadFarmData(${JSON.stringify(farm).replace(/'/g, "&apos;")})'>
+                    <h4>${farm.farmName} (${farm.id})</h4>
+                    <p><strong>Owner:</strong> ${farm.ownerName}</p>
+                    <p><strong>Location:</strong> ${farm.barangay}, ${farm.municipality}, ${farm.province}</p>
+                    <p><strong>Contact:</strong> ${farm.contactNumber}</p>
+                    <p style="color: #2c5f2d; margin-top: 10px;"><em>Click to load data for update</em></p>
+                </div>
+            `).join('');
+
+            searchResults.style.display = 'block';
+        }
+
+        function loadFarmData(farmData) {
+            selectedFarmData = farmData;
+            
+            // Populate form fields
+            document.getElementById('farmName').value = farmData.farmName;
+            document.getElementById('ownerName').value = farmData.ownerName;
+            document.getElementById('contactNumber').value = farmData.contactNumber;
+            document.getElementById('email').value = farmData.email || '';
+            document.getElementById('address').value = farmData.address;
+            document.getElementById('province').value = farmData.province;
+            document.getElementById('municipality').value = farmData.municipality;
+            document.getElementById('barangay').value = farmData.barangay;
+            document.getElementById('farmSize').value = farmData.farmSize;
+            document.getElementById('totalAnimals').value = farmData.totalAnimals;
+            document.getElementById('housingType').value = farmData.housingType;
+            document.getElementById('feedingSystem').value = farmData.feedingSystem;
+
+            // Scroll to form
+            document.getElementById('farmRegistrationForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            // Show success message
+            alert(`Farm data loaded successfully!\n\nFarm: ${farmData.farmName}\nID: ${farmData.id}\n\nYou can now update the information and submit.`);
+        }
+
+        function clearForm() {
+            document.getElementById('farmRegistrationForm').reset();
+        }
+
+        // Handle form submission
+        document.getElementById('farmRegistrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                farmName: document.getElementById('farmName').value,
+                ownerName: document.getElementById('ownerName').value,
+                contactNumber: document.getElementById('contactNumber').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                province: document.getElementById('province').value,
+                municipality: document.getElementById('municipality').value,
+                barangay: document.getElementById('barangay').value,
+                farmSize: document.getElementById('farmSize').value,
+                totalAnimals: document.getElementById('totalAnimals').value,
+                housingType: document.getElementById('housingType').value,
+                feedingSystem: document.getElementById('feedingSystem').value
+            };
+
+            if (currentMode === 'new') {
+                const newId = 'FARM-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 1000)).padStart(3, '0');
+                alert(`Farm Registration Successful!\n\nFarm ID: ${newId}\nFarm Name: ${formData.farmName}\nOwner: ${formData.ownerName}\n\nYour farm has been registered successfully.`);
+                clearForm();
+            } else {
+                if (!selectedFarmData) {
+                    alert('Please search and select a farm to update.');
+                    return;
+                }
+                alert(`Farm Update Successful!\n\nFarm ID: ${selectedFarmData.id}\nFarm Name: ${formData.farmName}\nOwner: ${formData.ownerName}\n\nThe farm information has been updated successfully.`);
+            }
+        });
+    </script>
+</body>
+</html>

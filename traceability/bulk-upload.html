@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Data Upload - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farms</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Analytics</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="farm-registration.html">Farm</a></li>
+                        <li><a href="animal-registration.html">Animal</a></li>
+                        <li><a href="animal-movement.html">Movement</a></li>
+                        <li><a href="productivity.html">Productivity</a></li>
+                        <li><a href="bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Bulk Data Upload</h2>
+            <p>Upload multiple records at once using Excel or CSV files. This is the fastest way to submit large amounts of farm, animal, or performance data to the NDHI system.</p>
+            
+            <div style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white; padding: 30px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="margin-top: 0;">Bulk Upload Benefits</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Fast & Efficient</h4>
+                        <p style="margin: 0; opacity: 0.9;">Upload hundreds of records in seconds</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Auto-Validation</h4>
+                        <p style="margin: 0; opacity: 0.9;">Instant error checking and data validation</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Pre-formatted</h4>
+                        <p style="margin: 0; opacity: 0.9;">Use our ready-made Excel templates</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Step 1: Download Template</h3>
+            <p>Choose the type of data you want to upload and download the corresponding Excel template:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 30px 0;">
+                <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; transition: all 0.3s ease;">
+                    <h4 style="color: #002456; margin-top: 0;">Farm Records</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Upload multiple farm registrations including farm information, location, facilities, and contact details.</p>
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="alert('Downloading Farm Records Template...')">
+                        Download Template
+                    </button>
+                </div>
+
+                <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; transition: all 0.3s ease;">
+                    <h4 style="color: #002456; margin-top: 0;">Animal Records</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Upload multiple animal registrations including ID, birth date, breed, pedigree, physical characteristics, and production status.</p>
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="alert('Downloading Animal Records Template...')">
+                        Download Template
+                    </button>
+                </div>
+
+                <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; transition: all 0.3s ease;">
+                    <h4 style="color: #002456; margin-top: 0;">Milk Test Records</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Upload milk production data including daily yields, fat %, protein %, MUN, SCC, lactose %, and other quality components.</p>
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="alert('Downloading Milk Test Records Template...')">
+                        Download Template
+                    </button>
+                </div>
+
+                <div style="border: 2px solid #e0e0e0; border-radius: 8px; padding: 20px; transition: all 0.3s ease;">
+                    <h4 style="color: #002456; margin-top: 0;">Reproduction Records</h4>
+                    <p style="color: #666; font-size: 0.9rem;">Upload breeding data including heat detection, AI/natural service, pregnancy checks, calving records, and sire information.</p>
+                    <button class="btn" style="width: 100%; margin-top: 10px;" onclick="alert('Downloading Reproduction Records Template...')">
+                        Download Template
+                    </button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px;">Step 2: Fill in Your Data</h3>
+            <div style="background: #f8f9fa; padding: 25px; border-radius: 8px; margin: 20px 0;">
+                <h4 style="margin-top: 0; color: #002456;">Important Guidelines</h4>
+                <ul style="line-height: 2;">
+                    <li><strong>Do not modify</strong> the column headers or sheet structure</li>
+                    <li><strong>Follow the format</strong> exactly as shown in the example rows</li>
+                    <li><strong>Date format:</strong> Use YYYY-MM-DD (e.g., 2024-01-27)</li>
+                    <li><strong>Required fields:</strong> Marked with asterisk (*) must be filled</li>
+                    <li><strong>Unique IDs:</strong> Animal IDs and Ear Tag numbers must be unique</li>
+                    <li><strong>Farm ID:</strong> Use your registered farm ID from the system</li>
+                    <li><strong>Maximum rows:</strong> Up to 500 records per upload</li>
+                </ul>
+            </div>
+
+            <h3 style="margin-top: 50px;">Step 3: Upload Your File</h3>
+            
+            <form style="max-width: 800px;">
+                <div class="form-group">
+                    <label for="farmSelect">Select Your Farm: *</label>
+                    <select id="farmSelect" name="farmSelect" required>
+                        <option value="">Choose your registered farm</option>
+                        <option value="F001">Manila Dairy Farm - Bulacan (F001)</option>
+                        <option value="F002">Green Pastures - Nueva Ecija (F002)</option>
+                        <option value="F003">Sunrise Ranch - Pampanga (F003)</option>
+                        <option value="F004">Highland Dairy - Batangas (F004)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dataType">Data Type: *</label>
+                    <select id="dataType" name="dataType" required>
+                        <option value="">Select data type</option>
+                        <option value="farms">Farm Records</option>
+                        <option value="animals">Animal Records</option>
+                        <option value="milk">Milk Test Records</option>
+                        <option value="reproduction">Reproduction Records</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fileUpload">Select File: *</label>
+                    <input type="file" id="fileUpload" name="fileUpload" accept=".xlsx,.xls,.csv" required style="padding: 10px; border: 2px dashed #CDCED0; border-radius: 8px; background: #f8f9fa; cursor: pointer;">
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 8px;">Accepted formats: Excel (.xlsx, .xls) or CSV (.csv) | Max file size: 10MB</p>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="validate" checked>
+                        <span style="font-weight: normal; margin-left: 8px;">Validate data before upload (recommended)</span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="skipDuplicates">
+                        <span style="font-weight: normal; margin-left: 8px;">Skip duplicate records automatically</span>
+                    </label>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: #fff; border: 2px solid #FFDD00; border-radius: 8px;">
+                    <h4 style="margin-top: 0; color: #002456;">Upload Preview</h4>
+                    <p style="color: #666; margin-bottom: 15px;">After clicking "Upload & Validate", you will see:</p>
+                    <ul style="color: #666; line-height: 1.8;">
+                        <li>Total number of records found</li>
+                        <li>Data validation results</li>
+                        <li>List of errors (if any)</li>
+                        <li>Option to download error report</li>
+                        <li>Confirm or cancel upload</li>
+                    </ul>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn">Upload & Validate</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Clear Form</button>
+                </div>
+            </form>
+
+            <h3 style="margin-top: 50px;">Upload History</h3>
+            <div style="overflow-x: auto; margin-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #002456; color: white;">
+                            <th style="padding: 12px; text-align: left;">Date & Time</th>
+                            <th style="padding: 12px; text-align: left;">Data Type</th>
+                            <th style="padding: 12px; text-align: center;">Records</th>
+                            <th style="padding: 12px; text-align: center;">Status</th>
+                            <th style="padding: 12px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-26 14:35</td>
+                            <td style="padding: 12px;">Animal Records</td>
+                            <td style="padding: 12px; text-align: center;">45</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #22c55e; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Success</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('View details')">View</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-25 09:15</td>
+                            <td style="padding: 12px;">Milk Test Records</td>
+                            <td style="padding: 12px; text-align: center;">120</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #22c55e; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Success</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('View details')">View</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-24 16:20</td>
+                            <td style="padding: 12px;">Reproduction Records</td>
+                            <td style="padding: 12px; text-align: center;">28</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #f59e0b; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Partial</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem; background: #f59e0b;" onclick="alert('View errors')">Errors</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 50px; padding: 25px; background: #e7f3ff; border-left: 4px solid #002456; border-radius: 4px;">
+                <h4 style="margin-top: 0; color: #002456;">Need Help?</h4>
+                <p style="margin-bottom: 10px;">Having trouble with bulk uploads? We're here to help!</p>
+                <ul style="line-height: 2; margin-bottom: 15px;">
+                    <li>Email: <strong>support@da-pcc-ndhi.gov.ph</strong></li>
+                    <li>Phone: <strong>+63 (2) 1234-5678</strong></li>
+                    <li><a href="#" style="color: #002456; font-weight: bold;">View User Guide</a></li>
+                    <li><a href="#" style="color: #002456; font-weight: bold;">Watch Tutorial Video</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>DA-PCC NDHI</h3>
+                <p>National Dairy Carabao Herd Improvement System</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="../about/about-ndhi.html">About</a></li>
+                    <li><a href="../about/policy.html">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@da-pcc-ndhi.gov.ph</p>
+                <p>Phone: +63 (2) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2024 Department of Agriculture - Philippine Carabao Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

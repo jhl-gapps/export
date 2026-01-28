@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bull Search - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farms</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Analytics</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="bull-search.html">Bull Search</a></li>
+                        <li><a href="young-bull.html">Young Bull</a></li>
+                        <li><a href="genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="../traceability/traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="../traceability/farm-registration.html">Farm</a></li>
+                        <li><a href="../traceability/animal-registration.html">Animal</a></li>
+                        <li><a href="../traceability/animal-movement.html">Movement</a></li>
+                        <li><a href="../traceability/productivity.html">Productivity</a></li>
+                        <li><a href="../traceability/bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Bull Search and Information</h2>
+            <p>Search for proven bulls with genetic evaluations, performance data, and breeding recommendations.</p>
+
+            <h3>Search Bulls</h3>
+            <form style="max-width: 800px;">
+                <div class="form-group">
+                    <label for="bullName">Bull Name or ID:</label>
+                    <input type="text" id="bullName" name="bullName" placeholder="Enter bull name or registration number">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="breed">Breed:</label>
+                        <select id="breed" name="breed">
+                            <option value="">All Breeds</option>
+                            <option value="holstein">Holstein</option>
+                            <option value="holstein">Holstein</option>
+                            <option value="jersey">Jersey</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status:</label>
+                        <select id="status" name="status">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="proven">Proven</option>
+                            <option value="young">Young Bull</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">Search Bulls</button>
+            </form>
+
+            <h3>Top Ranking Bulls (2026)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Bull Name</th>
+                        <th>Reg. No.</th>
+                        <th>Breed</th>
+                        <th>Milk (kg)</th>
+                        <th>Fat (%)</th>
+                        <th>Protein (%)</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Champion Plus</td>
+                        <td>PH-HO-2456</td>
+                        <td>Holstein</td>
+                        <td>+1,250</td>
+                        <td>+0.45</td>
+                        <td>+0.38</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Supreme Elite</td>
+                        <td>PH-HO-2389</td>
+                        <td>Holstein</td>
+                        <td>+1,185</td>
+                        <td>+0.42</td>
+                        <td>+0.35</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Golden Star</td>
+                        <td>PH-JE-1823</td>
+                        <td>Jersey</td>
+                        <td>+890</td>
+                        <td>+0.52</td>
+                        <td>+0.41</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Power Max</td>
+                        <td>PH-HO-2501</td>
+                        <td>Holstein</td>
+                        <td>+1,120</td>
+                        <td>+0.38</td>
+                        <td>+0.33</td>
+                        <td>Active</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Royal King</td>
+                        <td>PH-BS-0987</td>
+                        <td>Brown Swiss</td>
+                        <td>+1,050</td>
+                        <td>+0.40</td>
+                        <td>+0.37</td>
+                        <td>Active</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Featured Bull Profile</h3>
+            <div class="cards">
+                <div class="card">
+                    <h3>Champion Plus (PH-HO-2456)</h3>
+                    <p><strong>Breed:</strong> Holstein</p>
+                    <p><strong>Birth Date:</strong> March 15, 2020</p>
+                    <p><strong>Owner:</strong> DA-PCC Breeding Center</p>
+                    <p><strong>Genetic Summary:</strong></p>
+                    <ul>
+                        <li>Milk Production: +1,250 kg</li>
+                        <li>Fat: +0.45%</li>
+                        <li>Protein: +0.38%</li>
+                        <li>Type Score: 87 points</li>
+                        <li>Daughters: 156 tested</li>
+                    </ul>
+                    <p style="margin-top: 15px;"><strong>Strengths:</strong> Exceptional milk production combined with superior component yields. Excellent udder conformation and strong legs.</p>
+                </div>
+            </div>
+
+            <h3>Understanding Genetic Evaluations</h3>
+            <p>The values shown represent the expected difference in performance between daughters of this bull compared to the breed average. Positive values indicate improvement.</p>
+
+            <ul style="line-height: 2;">
+                <li><strong>Milk (kg):</strong> Expected increase in annual milk production per daughter</li>
+                <li><strong>Fat (%):</strong> Expected improvement in butterfat percentage</li>
+                <li><strong>Protein (%):</strong> Expected improvement in protein percentage</li>
+                <li><strong>Type Score:</strong> Conformation and physical characteristics rating</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../about/about-ndhi.html">About</a>
+                <a href="../about/policy.html">Privacy Policy</a>
+                <a href="../community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

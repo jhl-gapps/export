@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Movement Tracking - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-content">
+                <a href="../index.html" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farms</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Analytics</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="farm-registration.html">Farm</a></li>
+                        <li><a href="animal-registration.html">Animal</a></li>
+                        <li><a href="animal-movement.html">Movement</a></li>
+                        <li><a href="productivity.html">Productivity</a></li>
+                        <li><a href="bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Animal Movement Tracking</h2>
+            <p>Record and track all animal movements between farms, markets, and facilities. Accurate movement records are essential for disease control, traceability, and regulatory compliance.</p>
+            
+            <div style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white; padding: 30px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="margin-top: 0;">Why Record Animal Movements?</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px; margin-top: 20px;">
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Disease Control</h4>
+                        <p style="margin: 0; opacity: 0.9;">Track disease spread and implement quarantine measures quickly</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Legal Compliance</h4>
+                        <p style="margin: 0; opacity: 0.9;">Meet regulatory requirements for animal movement documentation</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Ownership Records</h4>
+                        <p style="margin: 0; opacity: 0.9;">Verify animal ownership and prevent theft or fraud</p>
+                    </div>
+                    <div>
+                        <h4 style="color: #FFDD00; margin-bottom: 10px;">Market Access</h4>
+                        <p style="margin: 0; opacity: 0.9;">Provide verified movement history for buyers and processors</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Record New Movement</h3>
+            
+            <form style="max-width: 900px;">
+                <div style="background: #fff3cd; padding: 20px; border-radius: 8px; margin-bottom: 30px; border-left: 4px solid #FFDD00;">
+                    <h4 style="margin-top: 0; color: #002456;">Important Requirements</h4>
+                    <ul style="margin-bottom: 0; line-height: 2;">
+                        <li>All animal movements must be reported within 24 hours</li>
+                        <li>Both origin and destination farms must be registered in the system</li>
+                        <li>Animals must have valid health status verification</li>
+                        <li>Keep transport documents for verification</li>
+                    </ul>
+                </div>
+
+                <h3>Movement Details</h3>
+                
+                <div class="form-group">
+                    <label for="movementType">Movement Type: *</label>
+                    <select id="movementType" name="movementType" required>
+                        <option value="">Select movement type</option>
+                        <option value="farm-to-farm">Farm to Farm (Sale/Transfer)</option>
+                        <option value="farm-to-market">Farm to Market/Slaughterhouse</option>
+                        <option value="farm-to-show">Farm to Show/Exhibition</option>
+                        <option value="temporary-grazing">Temporary Grazing/Pasture</option>
+                        <option value="breeding-service">Breeding Service</option>
+                        <option value="veterinary-facility">Veterinary Facility/Hospital</option>
+                        <option value="return">Return to Origin Farm</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="movementDate">Movement Date: *</label>
+                        <input type="date" id="movementDate" name="movementDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movementTime">Movement Time:</label>
+                        <input type="time" id="movementTime" name="movementTime">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Animal Information</h3>
+                
+                <div class="form-group">
+                    <label for="animalIds">Animal ID(s): *</label>
+                    <textarea id="animalIds" name="animalIds" rows="3" required placeholder="Enter animal ear tag numbers (one per line for multiple animals)&#10;Example:&#10;BUF-2024-001&#10;BUF-2024-002&#10;BUF-2024-003"></textarea>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">For multiple animals moving together, enter each ID on a new line. Number of animals will be calculated automatically.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="numberOfAnimals">Number of Animals:</label>
+                    <input type="number" id="numberOfAnimals" name="numberOfAnimals" readonly style="background-color: #e9ecef; cursor: not-allowed;" placeholder="Auto-calculated from Animal IDs">
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">This field is automatically calculated based on the number of Animal IDs entered above</p>
+                </div>
+
+                <h3 style="margin-top: 40px;">Origin Information</h3>
+                
+                <div class="form-group">
+                    <label for="originFarm">Origin Farm: *</label>
+                    <select id="originFarm" name="originFarm" required>
+                        <option value="">Select origin farm</option>
+                        <option value="F001">Manila Dairy Farm - Bulacan (F001)</option>
+                        <option value="F002">Green Pastures - Nueva Ecija (F002)</option>
+                        <option value="F003">Sunrise Ranch - Pampanga (F003)</option>
+                        <option value="F004">Highland Dairy - Batangas (F004)</option>
+                    </select>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Select a farm to auto-fill address information</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="originAddress">Origin Full Address: *</label>
+                    <textarea id="originAddress" name="originAddress" rows="2" readonly required style="background-color: #e9ecef; cursor: not-allowed;" placeholder="Address will be auto-filled when farm is selected"></textarea>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">This address is automatically retrieved from Farm Registration data</p>
+                </div>
+
+                <h3 style="margin-top: 40px;">Destination Information</h3>
+                
+                <div class="form-group">
+                    <label for="destinationFarm">Destination Farm/Facility: *</label>
+                    <select id="destinationFarm" name="destinationFarm" required>
+                        <option value="">Select destination</option>
+                        <option value="F005">Valley View Farm - Laguna (F005)</option>
+                        <option value="F006">Golden Meadows - Quezon (F006)</option>
+                        <option value="F007">Mountain Spring Farm - Cavite (F007)</option>
+                        <option value="M001">Central Livestock Market - Manila</option>
+                        <option value="S001">National Slaughterhouse - Quezon City</option>
+                        <option value="V001">DA-PCC Veterinary Center</option>
+                        <option value="Other">Other (Please specify)</option>
+                    </select>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Select a farm to auto-fill address information</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="destinationAddress">Destination Full Address: *</label>
+                    <textarea id="destinationAddress" name="destinationAddress" rows="2" readonly required style="background-color: #e9ecef; cursor: not-allowed;" placeholder="Address will be auto-filled when farm is selected"></textarea>
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">This address is automatically retrieved from Farm Registration data</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="destinationOwner">Destination Owner/Contact Person:</label>
+                        <input type="text" id="destinationOwner" name="destinationOwner" placeholder="Name of recipient">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="destinationContact">Contact Number:</label>
+                        <input type="tel" id="destinationContact" name="destinationContact" placeholder="09XX-XXX-XXXX">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Transport Information</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="transportMode">Mode of Transport:</label>
+                        <select id="transportMode" name="transportMode">
+                            <option value="">Select mode</option>
+                            <option value="truck">Livestock Truck</option>
+                            <option value="jeepney">Jeepney/Utility Vehicle</option>
+                            <option value="walking">Walking/On Foot</option>
+                            <option value="trailer">Trailer</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehiclePlate">Vehicle Plate Number:</label>
+                        <input type="text" id="vehiclePlate" name="vehiclePlate" placeholder="ABC-1234">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="driverName">Driver/Handler Name:</label>
+                        <input type="text" id="driverName" name="driverName" placeholder="Full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="driverContact">Driver Contact Number:</label>
+                        <input type="tel" id="driverContact" name="driverContact" placeholder="09XX-XXX-XXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="estimatedDistance">Estimated Distance (km):</label>
+                    <input type="number" id="estimatedDistance" name="estimatedDistance" step="0.1" min="0" placeholder="0.0">
+                </div>
+
+                <h3 style="margin-top: 40px;">Health Status</h3>
+                
+                <div class="form-group">
+                    <label>Health Status at Movement: *</label>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="radio" name="healthStatus" value="healthy" required> Healthy
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="radio" name="healthStatus" value="treated"> Recently Treated
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="radio" name="healthStatus" value="other"> Other
+                        </label>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Purpose & Additional Information</h3>
+                
+                <div class="form-group">
+                    <label for="movementPurpose">Purpose of Movement: *</label>
+                    <select id="movementPurpose" name="movementPurpose" required>
+                        <option value="">Select purpose</option>
+                        <option value="sale">Sale</option>
+                        <option value="breeding">Breeding/AI Service</option>
+                        <option value="grazing">Temporary Grazing</option>
+                        <option value="slaughter">For Slaughter</option>
+                        <option value="exhibition">Show/Exhibition</option>
+                        <option value="treatment">Veterinary Treatment</option>
+                        <option value="transfer">Farm Transfer (Same Owner)</option>
+                        <option value="donation">Donation/Gift</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="salePrice">Sale Price (if applicable):</label>
+                    <input type="number" id="salePrice" name="salePrice" step="0.01" min="0" placeholder="₱ 0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="movementNotes">Additional Notes/Remarks:</label>
+                    <textarea id="movementNotes" name="movementNotes" rows="4" placeholder="Any special conditions, route taken, incidents during transport, etc."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="documentUpload">Upload Supporting Documents (Optional):</label>
+                    <input type="file" id="documentUpload" name="documentUpload" multiple accept=".pdf,.jpg,.jpeg,.png" style="padding: 10px; border: 2px dashed #CDCED0; border-radius: 8px; background: #f8f9fa;">
+                    <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">Upload permits, receipts, or photos (max 5MB each)</p>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="accuracy" required>
+                        <span style="font-weight: normal; margin-left: 8px;">I certify that all information provided is accurate and complete *</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn">Submit Movement Record</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Reset Form</button>
+                    <button type="button" class="btn" style="background: #28a745;" onclick="alert('Record another movement')">Save & Record Another</button>
+                </div>
+            </form>
+
+            <h3 style="margin-top: 60px;">Recent Movement Records</h3>
+            
+            <div style="overflow-x: auto; margin-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #002456; color: white;">
+                            <th style="padding: 12px; text-align: left;">Date</th>
+                            <th style="padding: 12px; text-align: left;">Animal ID(s)</th>
+                            <th style="padding: 12px; text-align: left;">Count</th>
+                            <th style="padding: 12px; text-align: left;">From</th>
+                            <th style="padding: 12px; text-align: left;">To</th>
+                            <th style="padding: 12px; text-align: left;">Purpose</th>
+                            <th style="padding: 12px; text-align: center;">Status</th>
+                            <th style="padding: 12px; text-align: center;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-26</td>
+                            <td style="padding: 12px;">BUF-2024-045</td>
+                            <td style="padding: 12px;">1</td>
+                            <td style="padding: 12px;">Manila Dairy Farm</td>
+                            <td style="padding: 12px;">Valley View Farm</td>
+                            <td style="padding: 12px;">Sale</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #22c55e; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Completed</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('View details')">View</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-25</td>
+                            <td style="padding: 12px;">BUF-2024-032, BUF-2024-033</td>
+                            <td style="padding: 12px;">2</td>
+                            <td style="padding: 12px;">Green Pastures</td>
+                            <td style="padding: 12px;">Temporary Grazing - Cabanatuan</td>
+                            <td style="padding: 12px;">Grazing</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #3b82f6; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">In Transit</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('View details')">View</button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 12px;">2024-01-24</td>
+                            <td style="padding: 12px;">BUF-2024-018</td>
+                            <td style="padding: 12px;">1</td>
+                            <td style="padding: 12px;">Sunrise Ranch</td>
+                            <td style="padding: 12px;">DA-PCC Vet Center</td>
+                            <td style="padding: 12px;">Treatment</td>
+                            <td style="padding: 12px; text-align: center;"><span style="background: #22c55e; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Returned</span></td>
+                            <td style="padding: 12px; text-align: center;">
+                                <button class="btn" style="padding: 6px 12px; font-size: 0.85rem;" onclick="alert('View details')">View</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 40px; padding: 25px; background: #e7f3ff; border-left: 4px solid #002456; border-radius: 4px;">
+                <h4 style="margin-top: 0; color: #002456;">Need Assistance?</h4>
+                <p style="margin-bottom: 10px;">For help with movement recording or traceability requirements:</p>
+                <ul style="line-height: 2; margin-bottom: 0;">
+                    <li>Email: <strong>traceability@da-pcc-ndhi.gov.ph</strong></li>
+                    <li>Hotline: <strong>+63 (2) 1234-5678</strong></li>
+                    <li>Live Chat: Available Mon-Fri, 8AM-5PM</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>DA-PCC NDHI</h3>
+                <p>National Dairy Carabao Herd Improvement System</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="../about/about-ndhi.html">About</a></li>
+                    <li><a href="../about/policy.html">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@da-pcc-ndhi.gov.ph</p>
+                <p>Phone: +63 (2) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2024 Department of Agriculture - Philippine Carabao Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Registration - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    <li>
+                        <a href="#">Bull Info</a>
+                        <ul>
+                            <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                            <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                            <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                            <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                            <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                        </ul>
+                    </li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farm</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Report</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Data</a>
+                    <ul>
+                        <li><a href="registration.html">Registration</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Data Registration and Submission</h2>
+            <p>Register your farm and submit herd performance data to the NDHI database. Participating farms receive detailed performance reports and access to genetic evaluations.</p>
+
+            <h3>Farm Registration</h3>
+            <p>New to NDHI? Register your farm to begin participating in the national dairy carabao herd improvement program.</p>
+
+            <form style="max-width: 800px;">
+                <h4>Farm Information</h4>
+                
+                <div class="form-group">
+                    <label for="farmName">Farm Name: *</label>
+                    <input type="text" id="farmName" name="farmName" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name: *</label>
+                        <input type="text" id="ownerName" name="ownerName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number: *</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address: *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Farm Address: *</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="province">Province: *</label>
+                        <select id="province" name="province" required>
+                            <option value="">Select Province</option>
+                            <option value="batangas">Batangas</option>
+                            <option value="bukidnon">Bukidnon</option>
+                            <option value="cavite">Cavite</option>
+                            <option value="laguna">Laguna</option>
+                            <option value="nueva-ecija">Nueva Ecija</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="herdSize">Current Herd Size: *</label>
+                        <input type="number" id="herdSize" name="herdSize" min="1" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="breeds">Primary Breed(s):</label>
+                    <select id="breeds" name="breeds" multiple>
+                        <option value="holstein">Holstein</option>
+                        <option value="jersey">Jersey</option>
+                        <option value="brown-swiss">Brown Swiss</option>
+                        <option value="guernsey">Guernsey</option>
+                        <option value="crossbred">Crossbred</option>
+                    </select>
+                    <small>Hold Ctrl (Cmd on Mac) to select multiple breeds</small>
+                </div>
+
+                <h4 style="margin-top: 30px;">Production Information</h4>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="avgProduction">Average Daily Milk Production (kg/cow):</label>
+                        <input type="number" id="avgProduction" name="avgProduction" step="0.1" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="milkingSystem">Milking System:</label>
+                        <select id="milkingSystem" name="milkingSystem">
+                            <option value="">Select System</option>
+                            <option value="hand">Hand Milking</option>
+                            <option value="bucket">Bucket Milking Machine</option>
+                            <option value="pipeline">Pipeline System</option>
+                            <option value="parlor">Milking Parlor</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="recordKeeping">Current Record Keeping Method:</label>
+                    <select id="recordKeeping" name="recordKeeping">
+                        <option value="">Select Method</option>
+                        <option value="paper">Paper Records</option>
+                        <option value="spreadsheet">Spreadsheet</option>
+                        <option value="software">Farm Management Software</option>
+                        <option value="none">No Formal Records</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Information or Comments:</label>
+                    <textarea id="comments" name="comments"></textarea>
+                </div>
+
+                <button type="submit" class="btn">Submit Registration</button>
+            </form>
+
+            <h3 style="margin-top: 50px;">Data Submission Guidelines</h3>
+            <p>For existing participants, submit your herd performance data monthly using the following guidelines:</p>
+
+            <div class="cards">
+                <div class="card">
+                    <h3>Required Data</h3>
+                    <ul>
+                        <li>Individual cow identification</li>
+                        <li>Daily or monthly milk weights</li>
+                        <li>Milk sample test results (fat, protein)</li>
+                        <li>Breeding and calving records</li>
+                        <li>Health and treatment records</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Submission Methods</h3>
+                    <ul>
+                        <li>Online data entry portal</li>
+                        <li>Mobile app for field recording</li>
+                        <li>Excel template upload</li>
+                        <li>Direct system integration</li>
+                        <li>Field technician assisted entry</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Data Quality</h3>
+                    <ul>
+                        <li>Submit data within 7 days of collection</li>
+                        <li>Ensure accurate cow identification</li>
+                        <li>Verify all measurements and dates</li>
+                        <li>Report any unusual values or events</li>
+                        <li>Keep backup copies of all records</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Benefits of Participation</h3>
+            <ul style="line-height: 2;">
+                <li>Detailed monthly performance reports for your herd</li>
+                <li>Genetic evaluations for breeding animals</li>
+                <li>Comparison with regional and national averages</li>
+                <li>Access to breeding recommendations</li>
+                <li>Eligibility for recognition and awards programs</li>
+                <li>Technical support and consultation services</li>
+                <li>Educational resources and training opportunities</li>
+            </ul>
+
+            <h3>Contact Information</h3>
+            <p>For assistance with registration or data submission, please contact:</p>
+            <p><strong>NDHI Support Office</strong><br>
+            Email: ndhi@da-pcc.gov.ph<br>
+            Phone: +63 (02) 1234-5678<br>
+            Office Hours: Monday-Friday, 8:00 AM - 5:00 PM</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../about/about-ndhi.html">About</a>
+                <a href="../about/policy.html">Privacy Policy</a>
+                <a href="../community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

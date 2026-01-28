@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Registration - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    <li>
+                        <a href="#">Bull Info</a>
+                        <ul>
+                            <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                            <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                            <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                            <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                            <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                        </ul>
+                    </li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farm</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Report</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Data</a>
+                    <ul>
+                        <li><a href="farm-registration.html">Farm Registration</a></li>
+                        <li><a href="animal-registration.html">Animal Registration</a></li>
+                        <li><a href="bulk-upload.html">Bulk Data Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Farm Registration</h2>
+            <p>Register your farm to participate in the NDHI program. Once registered, you'll receive access to performance tracking, genetic evaluations, and technical support.</p>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="margin-top: 0; color: #002456;">Registration Benefits</h3>
+                <ul style="line-height: 2;">
+                    <li>Access to national dairy carabao performance database</li>
+                    <li>Quarterly herd performance reports</li>
+                    <li>Genetic evaluation services</li>
+                    <li>Technical advisory support</li>
+                    <li>Eligibility for breeding programs</li>
+                    <li>Free milk quality testing</li>
+                </ul>
+            </div>
+
+            <form style="max-width: 800px;">
+                <h3>Farm Information</h3>
+                
+                <div class="form-group">
+                    <label for="farmName">Farm Name: *</label>
+                    <input type="text" id="farmName" name="farmName" required placeholder="Enter your farm name">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="ownerName">Owner Name: *</label>
+                        <input type="text" id="ownerName" name="ownerName" required placeholder="Full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contactNumber">Contact Number: *</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required placeholder="09XX-XXX-XXXX">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address: *</label>
+                    <input type="email" id="email" name="email" required placeholder="your.email@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Farm Address: *</label>
+                    <textarea id="address" name="address" required placeholder="Complete farm address including barangay, municipality/city, and province"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="province">Province: *</label>
+                        <select id="province" name="province" required>
+                            <option value="">Select Province</option>
+                            <option value="Bulacan">Bulacan</option>
+                            <option value="Nueva Ecija">Nueva Ecija</option>
+                            <option value="Pampanga">Pampanga</option>
+                            <option value="Batangas">Batangas</option>
+                            <option value="Laguna">Laguna</option>
+                            <option value="Quezon">Quezon</option>
+                            <option value="Camarines Sur">Camarines Sur</option>
+                            <option value="Albay">Albay</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region">Region: *</label>
+                        <select id="region" name="region" required>
+                            <option value="">Select Region</option>
+                            <option value="Region I - Ilocos">Region I - Ilocos</option>
+                            <option value="Region II - Cagayan Valley">Region II - Cagayan Valley</option>
+                            <option value="Region III - Central Luzon">Region III - Central Luzon</option>
+                            <option value="Region IV-A - CALABARZON">Region IV-A - CALABARZON</option>
+                            <option value="Region V - Bicol">Region V - Bicol</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Herd Information</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="totalAnimals">Total Animals: *</label>
+                        <input type="number" id="totalAnimals" name="totalAnimals" required min="1" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="milkingCows">Milking Cows: *</label>
+                        <input type="number" id="milkingCows" name="milkingCows" required min="0" placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dryingCows">Drying Cows:</label>
+                        <input type="number" id="dryingCows" name="dryingCows" min="0" placeholder="0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="farmingType">Farming Type: *</label>
+                    <select id="farmingType" name="farmingType" required>
+                        <option value="">Select Type</option>
+                        <option value="Commercial">Commercial</option>
+                        <option value="Semi-commercial">Semi-commercial</option>
+                        <option value="Smallholder">Smallholder</option>
+                        <option value="Cooperative">Cooperative</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="facilities">Farm Facilities:</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Milking Parlor"> Milking Parlor
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Cooling Tank"> Cooling Tank
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Feed Storage"> Feed Storage
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 10px; font-weight: normal;">
+                            <input type="checkbox" name="facilities" value="Water System"> Water System
+                        </label>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Additional Information</h3>
+
+                <div class="form-group">
+                    <label for="experience">Years of Experience in Dairy Farming:</label>
+                    <input type="number" id="experience" name="experience" min="0" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Comments/Requirements:</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Any additional information or special requirements"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" name="terms" required>
+                        <span style="font-weight: normal;">I agree to participate in the NDHI program and share performance data *</span>
+                    </label>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn">Submit Registration</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Reset Form</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 40px; padding: 20px; background: #fff3cd; border-left: 4px solid #FFDD00; border-radius: 4px;">
+                <h4 style="margin-top: 0; color: #002456;">📋 Required Documents</h4>
+                <p style="margin-bottom: 10px;">Please prepare the following documents for verification:</p>
+                <ul>
+                    <li>Valid ID of farm owner</li>
+                    <li>Proof of farm ownership or lease agreement</li>
+                    <li>Barangay clearance</li>
+                    <li>Recent photos of farm facilities</li>
+                </ul>
+                <p style="margin-bottom: 0;"><strong>Note:</strong> DA-PCC staff will conduct a verification visit within 2 weeks of registration.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>DA-PCC NDHI</h3>
+                <p>National Dairy Carabao Herd Improvement System</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="../about/about-ndhi.html">About</a></li>
+                    <li><a href="../about/policy.html">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: info@da-pcc-ndhi.gov.ph</p>
+                <p>Phone: +63 (2) 1234-5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2024 Department of Agriculture - Philippine Carabao Center. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>

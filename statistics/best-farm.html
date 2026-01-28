@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Farm - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="best-farm.html">Best Farms</a></li>
+                        <li><a href="farm-report.html">Farm Analytics</a></li>
+                        <li><a href="advanced.html">Advanced Analytics</a></li>
+                        <li><a href="download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="../traceability/traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="../traceability/farm-registration.html">Farm</a></li>
+                        <li><a href="../traceability/animal-registration.html">Animal</a></li>
+                        <li><a href="../traceability/animal-movement.html">Movement</a></li>
+                        <li><a href="../traceability/productivity.html">Productivity</a></li>
+                        <li><a href="../traceability/bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Best Performing Dairy Farms</h2>
+            <p>Recognizing excellence in dairy carabao farm management and productivity. These farms demonstrate outstanding performance in milk production, herd health, and overall management practices.</p>
+
+            <h3>Top Farms by Milk Production (2026)</h3>
+            <p style="margin-bottom: 15px; color: #666;">National Average: 12.5 kg/cow/day</p>
+            <table id="topFarmsTable">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Farm Name</th>
+                        <th>Location</th>
+                        <th>Herd Size</th>
+                        <th>Avg. Milk/Cow/Day (kg)</th>
+                        <th>vs. National Avg.</th>
+                        <th>Annual Production (kg)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Sunrise Dairy Farm</td>
+                        <td>Laguna</td>
+                        <td>120</td>
+                        <td>22.5</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+80.0%</span></td>
+                        <td>985,500</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Green Valley Dairy</td>
+                        <td>Batangas</td>
+                        <td>95</td>
+                        <td>21.8</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+74.4%</span></td>
+                        <td>756,405</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Highland Dairy Cooperative</td>
+                        <td>Bukidnon</td>
+                        <td>150</td>
+                        <td>20.2</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+61.6%</span></td>
+                        <td>1,106,850</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Pacific Dairy Farm</td>
+                        <td>Nueva Ecija</td>
+                        <td>80</td>
+                        <td>19.5</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+56.0%</span></td>
+                        <td>570,300</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Golden Harvest Dairy</td>
+                        <td>Cavite</td>
+                        <td>65</td>
+                        <td>19.2</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+53.6%</span></td>
+                        <td>456,120</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td>Mountain View Dairy</td>
+                        <td>Benguet</td>
+                        <td>88</td>
+                        <td>18.9</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+51.2%</span></td>
+                        <td>608,124</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>River Valley Farm</td>
+                        <td>Pampanga</td>
+                        <td>72</td>
+                        <td>18.5</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+48.0%</span></td>
+                        <td>486,900</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td>Meadow Fresh Dairy</td>
+                        <td>Tarlac</td>
+                        <td>110</td>
+                        <td>18.2</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+45.6%</span></td>
+                        <td>731,940</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td>Coral Bay Dairy</td>
+                        <td>Quezon</td>
+                        <td>58</td>
+                        <td>17.8</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+42.4%</span></td>
+                        <td>377,284</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Pinewood Dairy Cooperative</td>
+                        <td>Iloilo</td>
+                        <td>95</td>
+                        <td>17.4</td>
+                        <td><span style="color: #22c55e; font-weight: 600;">+39.2%</span></td>
+                        <td>604,485</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="seeMoreBtn" class="btn" onclick="showAllFarms()">See More Farms</button>
+            </div>
+            
+            <div id="allFarmsSection" style="display: none; margin-top: 30px;">
+                <h3>All Participating Farms (100 farms)</h3>
+                <table id="allFarmsTable">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Farm Name</th>
+                            <th>Location</th>
+                            <th>Herd Size</th>
+                            <th>Avg. Milk/Cow/Day (kg)</th>
+                            <th>vs. National Avg.</th>
+                            <th>Annual Production (kg)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allFarmsBody">
+                        <!-- Populated by JavaScript -->
+                    </tbody>
+                </table>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="hideAllFarms()">Show Less</button>
+                </div>
+            </div>
+
+            <h3>Excellence Categories</h3>
+            
+            <div class="cards">
+                <div class="card">
+                    <h3>Milk Quality Award</h3>
+                    <p><strong>Sunrise Dairy Farm</strong></p>
+                    <p>Consistently maintaining the highest milk quality standards with superior butterfat and protein content.</p>
+                </div>
+                <div class="card">
+                    <h3>Herd Health Management</h3>
+                    <p><strong>Highland Dairy Cooperative</strong></p>
+                    <p>Outstanding herd health management with the lowest disease incidence and best reproductive performance.</p>
+                </div>
+                <div class="card">
+                    <h3>Sustainable Practices</h3>
+                    <p><strong>Green Valley Dairy</strong></p>
+                    <p>Leading in sustainable farming practices and environmental stewardship while maintaining high productivity.</p>
+                </div>
+            </div>
+
+            <h3>Performance Metrics</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>National Average</th>
+                        <th>Top 10% Average</th>
+                        <th>Best Farm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Milk Production (kg/d)</td>
+                        <td>12.5</td>
+                        <td>18.5 <span style="color: #22c55e; font-weight: 600;">(+48.0%)</span></td>
+                        <td>22.5 <span style="color: #22c55e; font-weight: 600;">(+80.0%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Milk Fat (%)</td>
+                        <td>3.6</td>
+                        <td>4.1 <span style="color: #22c55e; font-weight: 600;">(+13.9%)</span></td>
+                        <td>4.5 <span style="color: #22c55e; font-weight: 600;">(+25.0%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Milk Protein (%)</td>
+                        <td>3.2</td>
+                        <td>3.5 <span style="color: #22c55e; font-weight: 600;">(+9.4%)</span></td>
+                        <td>3.8 <span style="color: #22c55e; font-weight: 600;">(+18.8%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Somatic Cell Count (1000/ml)</td>
+                        <td>280</td>
+                        <td>180 <span style="color: #22c55e; font-weight: 600;">(−35.7%)</span></td>
+                        <td>125 <span style="color: #22c55e; font-weight: 600;">(−55.4%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>305d FCR</td>
+                        <td>1.45</td>
+                        <td>1.28 <span style="color: #22c55e; font-weight: 600;">(−11.7%)</span></td>
+                        <td>1.15 <span style="color: #22c55e; font-weight: 600;">(−20.7%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>Days Open</td>
+                        <td>145</td>
+                        <td>110 <span style="color: #22c55e; font-weight: 600;">(−24.1%)</span></td>
+                        <td>95 <span style="color: #22c55e; font-weight: 600;">(−34.5%)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../about/about-ndhi.html">About</a>
+                <a href="../about/policy.html">Privacy Policy</a>
+                <a href="../community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+    <script>
+        // Generate 100 sample farms data
+        const nationalAverage = 12.5; // kg/cow/day
+        
+        const locations = [
+            'Laguna', 'Batangas', 'Bukidnon', 'Nueva Ecija', 'Cavite', 'Benguet', 'Pampanga', 'Tarlac', 
+            'Quezon', 'Iloilo', 'Rizal', 'Bulacan', 'Pangasinan', 'Negros Occidental', 'Cebu', 'Davao',
+            'Albay', 'Camarines Sur', 'Leyte', 'Bohol', 'Zamboanga', 'Isabela', 'Cagayan', 'Nueva Vizcaya'
+        ];
+        
+        const farmTypes = [
+            'Dairy Farm', 'Dairy Cooperative', 'Dairy Ranch', 'Livestock Farm', 'Agricultural Cooperative',
+            'Dairy Enterprise', 'Family Farm', 'Dairy Station', 'Milk Production Center', 'Dairy Association'
+        ];
+        
+        const prefixes = [
+            'Sunrise', 'Green Valley', 'Highland', 'Pacific', 'Golden Harvest', 'Mountain View', 'River Valley',
+            'Meadow Fresh', 'Coral Bay', 'Pinewood', 'Silver Lake', 'Crystal Springs', 'Blue Ridge', 'Sunset',
+            'Valley View', 'Oak Tree', 'Maple Leaf', 'Pine Forest', 'Cedar Hills', 'Willow Creek', 'Emerald',
+            'Diamond', 'Pearl', 'Ruby', 'Sapphire', 'Jade', 'Amber', 'Topaz', 'Coral', 'Azure'
+        ];
+        
+        function generateFarmData(count) {
+            const farms = [];
+            
+            for (let i = 1; i <= count; i++) {
+                const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                const type = farmTypes[Math.floor(Math.random() * farmTypes.length)];
+                const location = locations[Math.floor(Math.random() * locations.length)];
+                
+                // Generate realistic data with decreasing performance
+                const baseProduction = 22.5 - (i * 0.1) + (Math.random() * 0.5 - 0.25);
+                const avgMilk = Math.max(8.0, baseProduction);
+                const herdSize = Math.floor(40 + Math.random() * 120);
+                const annualProduction = Math.floor(avgMilk * herdSize * 365);
+                const vsNational = ((avgMilk - nationalAverage) / nationalAverage * 100).toFixed(1);
+                
+                farms.push({
+                    rank: i,
+                    name: `${prefix} ${type}`,
+                    location: location,
+                    herdSize: herdSize,
+                    avgMilk: avgMilk.toFixed(1),
+                    vsNational: vsNational,
+                    annualProduction: annualProduction.toLocaleString()
+                });
+            }
+            
+            return farms;
+        }
+        
+        function showAllFarms() {
+            const farms = generateFarmData(100);
+            const tbody = document.getElementById('allFarmsBody');
+            
+            let html = '';
+            farms.forEach(farm => {
+                const color = parseFloat(farm.vsNational) >= 0 ? '#22c55e' : '#ef4444';
+                const sign = parseFloat(farm.vsNational) >= 0 ? '+' : '';
+                
+                html += `
+                    <tr>
+                        <td>${farm.rank}</td>
+                        <td>${farm.name}</td>
+                        <td>${farm.location}</td>
+                        <td>${farm.herdSize}</td>
+                        <td>${farm.avgMilk}</td>
+                        <td><span style="color: ${color}; font-weight: 600;">${sign}${farm.vsNational}%</span></td>
+                        <td>${farm.annualProduction}</td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+            document.getElementById('allFarmsSection').style.display = 'block';
+            document.getElementById('seeMoreBtn').style.display = 'none';
+            
+            // Scroll to the all farms section
+            document.getElementById('allFarmsSection').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        function hideAllFarms() {
+            document.getElementById('allFarmsSection').style.display = 'none';
+            document.getElementById('seeMoreBtn').style.display = 'inline-block';
+            
+            // Scroll back to top farms table
+            document.getElementById('topFarmsTable').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

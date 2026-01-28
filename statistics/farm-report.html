@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm Report - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .analytics-section {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin: 20px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #1e3c72;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1e3c72;
+        }
+        .tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #1e3c72;
+            background: white;
+            color: #1e3c72;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .tab-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="best-farm.html">Best Farms</a></li>
+                        <li><a href="farm-report.html">Farm Analytics</a></li>
+                        <li><a href="advanced.html">Advanced Analytics</a></li>
+                        <li><a href="download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="../traceability/traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="../traceability/farm-registration.html">Farm</a></li>
+                        <li><a href="../traceability/animal-registration.html">Animal</a></li>
+                        <li><a href="../traceability/animal-movement.html">Movement</a></li>
+                        <li><a href="../traceability/productivity.html">Productivity</a></li>
+                        <li><a href="../traceability/bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Farm Performance Reports</h2>
+            <p>Access comprehensive reports on farm performance, production trends, and comparative analysis.</p>
+
+            <h3>Generate Farm Report</h3>
+            <form id="reportForm" style="max-width: 600px;">
+                <div class="form-group">
+                    <label for="farmId">Farm ID or Name:</label>
+                    <input type="text" id="farmId" name="farmId" placeholder="Enter farm ID or name" value="Sample Dairy Farm">
+                </div>
+                
+                <div class="form-group">
+                    <label for="reportType">Report Type:</label>
+                    <select id="reportType" name="reportType">
+                        <option value="">Select Report Type</option>
+                        <option value="production">Production Summary</option>
+                        <option value="quality">Milk Quality Analysis</option>
+                        <option value="breeding">Breeding Report</option>
+                        <option value="health">Herd Health Report</option>
+                        <option value="comprehensive" selected>Comprehensive Report</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="period">Time Period:</label>
+                    <select id="period" name="period">
+                        <option value="">Select Period</option>
+                        <option value="month">Last Month</option>
+                        <option value="quarter">Last Quarter</option>
+                        <option value="year" selected>Last Year</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn">Generate Report</button>
+            </form>
+        </div>
+
+        <!-- 1. 26-Month Herd Performance Trends -->
+        <div class="analytics-section">
+            <h2>26-Month Herd Performance Trends</h2>
+            <p>Comprehensive herd performance tracking over the past 26 months</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Current Lactating Cows</div>
+                    <div class="stat-value">87</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg. Milk Yield (kg/day)</div>
+                    <div class="stat-value">18.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg. Fat (%)</div>
+                    <div class="stat-value">4.2</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Avg. Protein (%)</div>
+                    <div class="stat-value">3.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">SCC (cells/ml)</div>
+                    <div class="stat-value">165K</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Days in Milk (avg)</div>
+                    <div class="stat-value">156</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="herdPerformanceChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="milkCompositionChart"></canvas>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="reproductionChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 2. Monthly Individual Test Results -->
+        <div class="analytics-section">
+            <h2>Monthly Individual Test Results</h2>
+            <p>Individual cow performance data for current test period</p>
+
+            <div class="form-group" style="max-width: 300px;">
+                <label for="monthSelector">Select Test Month:</label>
+                <select id="monthSelector">
+                    <option value="2026-01">January 2026</option>
+                    <option value="2025-12">December 2025</option>
+                    <option value="2025-11">November 2025</option>
+                    <option value="2025-10">October 2025</option>
+                </select>
+            </div>
+
+            <table id="individualTestTable">
+                <thead>
+                    <tr>
+                        <th>Cow ID</th>
+                        <th>Parity</th>
+                        <th>DIM</th>
+                        <th>Milk (kg)</th>
+                        <th>Fat (%)</th>
+                        <th>Protein (%)</th>
+                        <th>SNF (%)</th>
+                        <th>SCC (1000/ml)</th>
+                        <th>MUN (mg/dL)</th>
+                    </tr>
+                </thead>
+                <tbody id="testResultsBody">
+                    <!-- Data populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 3. Milk Composition Analysis Report -->
+        <div class="analytics-section">
+            <h2>Milk Composition Analysis Report</h2>
+            <p>Detailed milk component analysis across various production metrics</p>
+
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('parity')">Distribution by Parity</button>
+                <button class="tab-btn" onclick="switchTab('milkYield')">Milk Yield by DIM</button>
+                <button class="tab-btn" onclick="switchTab('scc')">SCC by DIM</button>
+                <button class="tab-btn" onclick="switchTab('fat')">Fat % by DIM</button>
+                <button class="tab-btn" onclick="switchTab('ratios')">Component Ratios</button>
+            </div>
+
+            <div id="parity-tab" class="tab-content active">
+                <h3>Distribution by Parity</h3>
+                <div class="chart-container">
+                    <canvas id="parityChart"></canvas>
+                </div>
+            </div>
+
+            <div id="milkYield-tab" class="tab-content">
+                <h3>Milk Yield Distribution by Days in Milk</h3>
+                <div class="chart-container">
+                    <canvas id="milkYieldDIMChart"></canvas>
+                </div>
+            </div>
+
+            <div id="scc-tab" class="tab-content">
+                <h3>Somatic Cell Count by Days in Milk</h3>
+                <div class="chart-container">
+                    <canvas id="sccDIMChart"></canvas>
+                </div>
+            </div>
+
+            <div id="fat-tab" class="tab-content">
+                <h3>Fat Percentage by Days in Milk</h3>
+                <div class="chart-container">
+                    <canvas id="fatDIMChart"></canvas>
+                </div>
+            </div>
+
+            <div id="ratios-tab" class="tab-content">
+                <h3>Component Ratio Analysis</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="chart-container">
+                        <canvas id="fatProteinRatioChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="munProteinRatioChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Monthly Herd Management Schedule -->
+        <div class="analytics-section">
+            <h2>Monthly Herd Management Schedule</h2>
+            <p>Upcoming calving and dry-off schedule for herd planning</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                <div>
+                    <h3>Expected Calving (Next 60 Days)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cow ID</th>
+                                <th>Parity</th>
+                                <th>Expected Date</th>
+                                <th>Days Until</th>
+                                <th>Sire</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calvingScheduleBody">
+                            <!-- Data populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <h3>Dry-off Schedule (Next 60 Days)</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cow ID</th>
+                                <th>Parity</th>
+                                <th>Current DIM</th>
+                                <th>Expected Dry Date</th>
+                                <th>Days Until</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dryoffScheduleBody">
+                            <!-- Data populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="managementScheduleChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 5. Breeding Performance Analysis -->
+        <div class="analytics-section">
+            <h2>Breeding Performance Analysis</h2>
+            <p>Comprehensive breeding and reproduction performance metrics</p>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Avg. Days Open</div>
+                    <div class="stat-value">112</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Conception Rate</div>
+                    <div class="stat-value">68%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Services per Conception</div>
+                    <div class="stat-value">1.8</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Currently Pregnant</div>
+                    <div class="stat-value">54</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="breedingPerformanceChart"></canvas>
+            </div>
+
+            <h3>Current Breeding Records</h3>
+            <table id="breedingRecordsTable">
+                <thead>
+                    <tr>
+                        <th>Cow ID</th>
+                        <th>Parity</th>
+                        <th>Last Breeding Date</th>
+                        <th>Sire Name</th>
+                        <th>Days Open</th>
+                        <th>Breeding Count</th>
+                        <th>Expected Heat</th>
+                        <th>Expected Dry Date</th>
+                        <th>Expected Calving</th>
+                    </tr>
+                </thead>
+                <tbody id="breedingRecordsBody">
+                    <!-- Data populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="../js/mobile-menu.js"></script>
+    <script src="../js/farm-analytics.js"></script>
+
+    <!-- PDF Download Section -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px 0; margin-top: 50px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: white; margin-bottom: 15px; font-size: 28px;">📊 Download Complete Report</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 30px; font-size: 16px;">
+                Generate a comprehensive PDF report of all farm analytics data
+            </p>
+            <button onclick="downloadPDFReport()" style="
+                background: white;
+                color: #667eea;
+                border: none;
+                padding: 15px 40px;
+                font-size: 18px;
+                font-weight: 600;
+                border-radius: 50px;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                transition: all 0.3s;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+            " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2)'">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download PDF Report
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function downloadPDFReport() {
+            // In a real implementation, this would generate a PDF with all analytics data
+            const reportData = {
+                farmName: 'Sample Farm',
+                reportDate: new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+                metrics: {
+                    totalMilk: '12,450 kg',
+                    avgMilkPerAnimal: '18.5 kg/day',
+                    reproductionRate: '85%',
+                    avgBCS: '3.2'
+                }
+            };
+
+            alert('PDF Report Generation\\n\\n' +
+                  'Report: Farm Analytics Report\\n' +
+                  'Date: ' + reportData.reportDate + '\\n' +
+                  'Farm: ' + reportData.farmName + '\\n\\n' +
+                  'Total Milk Production: ' + reportData.metrics.totalMilk + '\\n' +
+                  'Avg Milk per Animal: ' + reportData.metrics.avgMilkPerAnimal + '\\n' +
+                  'Reproduction Rate: ' + reportData.metrics.reproductionRate + '\\n' +
+                  'Avg Body Condition: ' + reportData.metrics.avgBCS + '\\n\\n' +
+                  'PDF download will begin shortly...');
+            
+            // Simulate PDF download
+            console.log('Generating PDF report with data:', reportData);
+        }
+    </script>
+
+    <footer>
+        <div class="footer-content">
+            <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+            <p>&copy; 2026 DA-PCC National Dairy Carabao Herd Improvement System. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="../about/about-ndhi.html">About</a>
+                <a href="../about/policy.html">Privacy Policy</a>
+                <a href="../community.html">Contact Us</a>
+            </div>
+            <p>Philippine Carabao Center</p>
+        </div>
+    </footer>
+</body>
+</html>

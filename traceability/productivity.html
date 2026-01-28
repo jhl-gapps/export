@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity - DA-PCC NDHI System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="header-container">
+                <a href="../index.html" class="logo">
+                    <img src="../icons/pcc_logo.svg" alt="DA-PCC Logo">
+                    <div class="logo-text">
+                        <h1>DA-PCC NDHI</h1>
+                        <p>National Dairy Carabao Herd Improvement System</p>
+                    </div>
+                </a>
+                <p style="font-size: 0.75rem; color: rgba(255,255,255,0.7); margin: 0; position: absolute; top: 5px; right: 20px;">This website is a prototype and does not use actual data.</p>
+                <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Home</a></li>
+                <li>
+                    <a href="#">About</a>
+                    <ul>
+                        <li><a href="../about/about-ndhi.html">About NDHI</a></li>
+                        <li><a href="../about/history.html">History</a></li>
+                        <li><a href="../about/policy.html">Policy</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Statistics</a>
+                    <ul>
+                        <li><a href="../statistics/best-farm.html">Best Farms</a></li>
+                        <li><a href="../statistics/farm-report.html">Farm Analytics</a></li>
+                        <li><a href="../statistics/advanced.html">Advanced Analytics</a></li>
+                        <li><a href="../statistics/download.html">Data Download</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Bull Info</a>
+                    <ul>
+                        <li><a href="../bull-info/bull-search.html">Bull Search</a></li>
+                        <li><a href="../bull-info/young-bull.html">Young Bull</a></li>
+                        <li><a href="../bull-info/genetic-improvement.html">Genetic Improvement</a></li>
+                        <li><a href="../bull-info/breeding-program.html">Breeding Program</a></li>
+                        <li><a href="../bull-info/semen-purchase.html">Semen Purchase</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#">Records</a>
+                    <ul>
+                        <li><a href="traceability-info.html">Animal Traceability</a></li>
+                        <li><a href="farm-registration.html">Farm</a></li>
+                        <li><a href="animal-registration.html">Animal</a></li>
+                        <li><a href="animal-movement.html">Movement</a></li>
+                        <li><a href="productivity.html">Productivity</a></li>
+                        <li><a href="bulk-upload.html">Bulk Upload</a></li>
+                    </ul>
+                </li>
+                <li><a href="../education.html">Education</a></li>
+                <li><a href="../community.html">Community</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <h2>Productivity Records</h2>
+            
+            <div style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white; padding: 40px; border-radius: 12px; margin: 30px 0;">
+                <h3 style="color: #FFDD00; margin-top: 0; font-size: 1.6rem; margin-bottom: 20px;">Track Milk Production & Breeding Performance</h3>
+                <p style="margin: 0; line-height: 1.8; font-size: 1.1rem; opacity: 0.95;">Record daily milk yields, quality components, and reproductive events to optimize herd management, improve genetic selection, and meet quality certification standards. Comprehensive production and breeding records are essential for NDHI participation and premium market access.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0;">
+                <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; border-left: 5px solid #002456;">
+                    <h4 style="color: #002456; margin-top: 0;">Why Record Milk Data?</h4>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 2;">
+                        <li>Identify high-producing animals</li>
+                        <li>Detect health issues early</li>
+                        <li>Optimize feeding strategies</li>
+                        <li>Quality certification compliance</li>
+                        <li>Genetic improvement programs</li>
+                    </ul>
+                </div>
+                <div style="background: #fff3cd; padding: 25px; border-radius: 8px; border-left: 5px solid #FFDD00;">
+                    <h4 style="color: #002456; margin-top: 0;">Why Track Reproduction?</h4>
+                    <ul style="margin: 0; padding-left: 20px; line-height: 2;">
+                        <li>Improve breeding efficiency</li>
+                        <li>Reduce calving intervals</li>
+                        <li>Plan herd replacements</li>
+                        <li>Pedigree documentation</li>
+                        <li>Identify fertility problems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form id="milkingReproductionForm">
+                <h3 style="margin-top: 40px;">Animal Selection</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="farmId">Select Farm: *</label>
+                        <select id="farmId" name="farmId" required>
+                            <option value="">Choose your registered farm</option>
+                            <option value="FARM001">Green Valley Dairy Farm - Nueva Ecija</option>
+                            <option value="FARM002">Sunrise Carabao Ranch - Batangas</option>
+                            <option value="FARM003">Mountain View Dairy - Laguna</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="animalId">Animal ID / Ear Tag: *</label>
+                        <select id="animalId" name="animalId" required>
+                            <option value="">Select Animal</option>
+                            <option value="PH-2024-001234">PH-2024-001234 (Bella)</option>
+                            <option value="PH-2024-001235">PH-2024-001235 (Mira)</option>
+                            <option value="PH-2024-001236">PH-2024-001236 (Luna)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Milk Production Data</h3>
+
+                <div class="form-group">
+                    <label for="recordDate">Record Date: *</label>
+                    <input type="date" id="recordDate" name="recordDate" required>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="morningYield">Morning Yield (liters):</label>
+                        <input type="number" id="morningYield" name="morningYield" step="0.1" min="0" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eveningYield">Evening Yield (liters):</label>
+                        <input type="number" id="eveningYield" name="eveningYield" step="0.1" min="0" placeholder="0.0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="totalDailyYield">Total Daily Yield (liters): *</label>
+                        <input type="number" id="totalDailyYield" name="totalDailyYield" step="0.1" min="0" required placeholder="0.0">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="daysInMilk">Days in Milk (DIM):</label>
+                    <input type="number" id="daysInMilk" name="daysInMilk" min="0" placeholder="Days since last calving">
+                </div>
+
+                <h3 style="margin-top: 40px;">Milk Quality Components</h3>
+
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                    <p style="margin: 0; color: #666; font-size: 0.95rem;"><strong>Note:</strong> Quality testing is typically done monthly or as required for certification. Leave blank if not tested on this date.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="fatPercent">Fat %:</label>
+                        <input type="number" id="fatPercent" name="fatPercent" step="0.01" min="0" max="20" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="proteinPercent">Protein %:</label>
+                        <input type="number" id="proteinPercent" name="proteinPercent" step="0.01" min="0" max="10" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mun">MUN (mg/dL):</label>
+                        <input type="number" id="mun" name="mun" step="0.1" min="0" placeholder="Milk Urea Nitrogen">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scc">SCC (cells/mL):</label>
+                        <input type="number" id="scc" name="scc" step="1000" min="0" placeholder="Somatic Cell Count">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="lactosePercent">Lactose %:</label>
+                        <input type="number" id="lactosePercent" name="lactosePercent" step="0.01" min="0" max="10" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="solidsNonFat">Solids-Non-Fat (SNF) %:</label>
+                        <input type="number" id="solidsNonFat" name="solidsNonFat" step="0.01" min="0" max="15" placeholder="0.00">
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 40px;">Reproduction Records</h3>
+
+                <div class="form-group">
+                    <label for="reproductionEvent">Event Type:</label>
+                    <select id="reproductionEvent" name="reproductionEvent">
+                        <option value="">Select Event (if applicable)</option>
+                        <option value="Heat Detection">Heat Detection / Estrus</option>
+                        <option value="AI Service">Artificial Insemination (AI)</option>
+                        <option value="Natural Service">Natural Service / Mating</option>
+                        <option value="Pregnancy Check">Pregnancy Check</option>
+                        <option value="Calving">Calving</option>
+                        <option value="Abortion">Abortion / Miscarriage</option>
+                        <option value="Repeat Breeder">Repeat Breeder (Failed Conception)</option>
+                    </select>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="eventDate">Event Date:</label>
+                        <input type="date" id="eventDate" name="eventDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lactationNumber">Lactation / Parity Number:</label>
+                        <input type="number" id="lactationNumber" name="lactationNumber" min="0" placeholder="Current lactation number">
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="sireId">Sire ID (for breeding events):</label>
+                        <input type="text" id="sireId" name="sireId" placeholder="Bull ID or semen code">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pregnancyStatus">Pregnancy Status:</label>
+                        <select id="pregnancyStatus" name="pregnancyStatus">
+                            <option value="">Select Status</option>
+                            <option value="Not Checked">Not Checked</option>
+                            <option value="Open">Open (Not Pregnant)</option>
+                            <option value="Pregnant">Pregnant</option>
+                            <option value="Uncertain">Uncertain / Recheck</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="expectedCalvingDate">Expected Calving Date:</label>
+                        <input type="date" id="expectedCalvingDate" name="expectedCalvingDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="calvingSex">Calf Sex (for calving events):</label>
+                        <select id="calvingSex" name="calvingSex">
+                            <option value="">Select</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Freemartin">Freemartin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="calvingDifficulty">Calving Difficulty:</label>
+                    <select id="calvingDifficulty" name="calvingDifficulty">
+                        <option value="">Select (if applicable)</option>
+                        <option value="Normal">Normal (No Assistance)</option>
+                        <option value="Easy Assist">Easy Assist</option>
+                        <option value="Difficult">Difficult (Veterinary Required)</option>
+                        <option value="Caesarean">Caesarean Section</option>
+                    </select>
+                </div>
+
+                <h3 style="margin-top: 40px;">Additional Information</h3>
+
+                <div class="form-group">
+                    <label for="technician">Technician / Veterinarian Name:</label>
+                    <input type="text" id="technician" name="technician" placeholder="Name of person recording data or providing service">
+                </div>
+
+                <div class="form-group">
+                    <label for="notes">Notes / Observations:</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Any relevant observations, health concerns, behavioral notes, or special circumstances..."></textarea>
+                </div>
+
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button type="submit" class="btn">Save Record</button>
+                    <button type="reset" class="btn" style="background: #6c757d;">Reset Form</button>
+                </div>
+            </form>
+
+            <h3 style="margin-top: 60px;">Recent Records</h3>
+            
+            <div style="overflow-x: auto; margin-top: 20px;">
+                <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, #002456 0%, #003974 100%); color: white;">
+                            <th style="padding: 15px; text-align: left;">Date</th>
+                            <th style="padding: 15px; text-align: left;">Animal ID</th>
+                            <th style="padding: 15px; text-align: right;">Milk Yield (L)</th>
+                            <th style="padding: 15px; text-align: right;">Fat %</th>
+                            <th style="padding: 15px; text-align: right;">Protein %</th>
+                            <th style="padding: 15px; text-align: left;">Repro Event</th>
+                            <th style="padding: 15px; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 15px;">2024-01-26</td>
+                            <td style="padding: 15px;">PH-2024-001234</td>
+                            <td style="padding: 15px; text-align: right;">12.5</td>
+                            <td style="padding: 15px; text-align: right;">7.2</td>
+                            <td style="padding: 15px; text-align: right;">3.4</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px; text-align: center;"><span style="background: #28a745; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Normal</span></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 15px;">2024-01-25</td>
+                            <td style="padding: 15px;">PH-2024-001235</td>
+                            <td style="padding: 15px; text-align: right;">10.8</td>
+                            <td style="padding: 15px; text-align: right;">-</td>
+                            <td style="padding: 15px; text-align: right;">-</td>
+                            <td style="padding: 15px;">AI Service</td>
+                            <td style="padding: 15px; text-align: center;"><span style="background: #007bff; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Bred</span></td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e0e0e0;">
+                            <td style="padding: 15px;">2024-01-24</td>
+                            <td style="padding: 15px;">PH-2024-001236</td>
+                            <td style="padding: 15px; text-align: right;">14.2</td>
+                            <td style="padding: 15px; text-align: right;">6.8</td>
+                            <td style="padding: 15px; text-align: right;">3.2</td>
+                            <td style="padding: 15px;">-</td>
+                            <td style="padding: 15px; text-align: center;"><span style="background: #28a745; color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.85rem;">Normal</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="background: #e7f3ff; padding: 25px; border-radius: 8px; border-left: 5px solid #002456; margin-top: 40px;">
+                <h4 style="margin-top: 0; color: #002456;">Batch Data Entry</h4>
+                <p style="margin: 0; line-height: 1.8;">For recording multiple animals' data at once, use our <a href="bulk-upload.html" style="color: #002456; font-weight: bold;">Bulk Data Upload</a> feature. Download the Milk Test or Breeding Records template, fill in your data in Excel, and upload for faster processing.</p>
+            </div>
+
+            <!-- LINEARIZED DESCRIPTIVE TRAITS Section -->
+            <div class="content-box" style="margin-top: 40px;">
+                <h2>Linearized Descriptive Traits</h2>
+                <p style="margin-bottom: 30px; color: #666;">
+                    Record standardized linear type traits for dairy buffalo conformation evaluation (1-5 scale)
+                </p>
+
+                <form id="traitsForm">
+                    <!-- Animal Selection -->
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 30px;">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="traitsAnimalId">Animal ID: *</label>
+                                <input type="text" id="traitsAnimalId" required placeholder="BUF-F-2024-001">
+                            </div>
+                            <div class="form-group">
+                                <label for="traitsDate">Evaluation Date: *</label>
+                                <input type="date" id="traitsDate" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Section -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+                        <h3 style="color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #97bc62;">
+                            1. Form
+                        </h3>
+                        
+                        <div class="trait-item">
+                            <label for="stature">Stature:</label>
+                            <div class="slider-container">
+                                <input type="range" id="stature" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('stature')">
+                                <div class="slider-labels">
+                                    <span>1 - Small</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Large</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="statureValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="chestWidth">Chest Width:</label>
+                            <div class="slider-container">
+                                <input type="range" id="chestWidth" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('chestWidth')">
+                                <div class="slider-labels">
+                                    <span>1 - Narrow</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Wide</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="chestWidthValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="bodyDepth">Body Depth:</label>
+                            <div class="slider-container">
+                                <input type="range" id="bodyDepth" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('bodyDepth')">
+                                <div class="slider-labels">
+                                    <span>1 - Shallow</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Deep</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="bodyDepthValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="rumpAngle">Rump Angle:</label>
+                            <div class="slider-container">
+                                <input type="range" id="rumpAngle" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('rumpAngle')">
+                                <div class="slider-labels">
+                                    <span>1 - High Pins</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Sloped</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="rumpAngleValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="pinWidth">Pin Width:</label>
+                            <div class="slider-container">
+                                <input type="range" id="pinWidth" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('pinWidth')">
+                                <div class="slider-labels">
+                                    <span>1 - Narrow</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Wide</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="pinWidthValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Legs and Feet Section -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+                        <h3 style="color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #97bc62;">
+                            2. Legs and Feet
+                        </h3>
+                        
+                        <div class="trait-item">
+                            <label for="rearLegs">Rear Legs (Side View):</label>
+                            <div class="slider-container">
+                                <input type="range" id="rearLegs" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('rearLegs')">
+                                <div class="slider-labels">
+                                    <span>1 - Straight</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Curved</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="rearLegsValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Udder Section -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+                        <h3 style="color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #97bc62;">
+                            3. Udder
+                        </h3>
+                        
+                        <div class="trait-item">
+                            <label for="rearUdderWidth">Rear Udder Width:</label>
+                            <div class="slider-container">
+                                <input type="range" id="rearUdderWidth" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('rearUdderWidth')">
+                                <div class="slider-labels">
+                                    <span>1 - Narrow</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Wide</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="rearUdderWidthValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="teatLength">Teat Length:</label>
+                            <div class="slider-container">
+                                <input type="range" id="teatLength" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('teatLength')">
+                                <div class="slider-labels">
+                                    <span>1 - Short</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Long</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="teatLengthValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="frontTeat">Front Teat Placement:</label>
+                            <div class="slider-container">
+                                <input type="range" id="frontTeat" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('frontTeat')">
+                                <div class="slider-labels">
+                                    <span>1 - Close</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Wide</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="frontTeatValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+
+                        <div class="trait-item">
+                            <label for="rearTeat">Rear Teat Placement:</label>
+                            <div class="slider-container">
+                                <input type="range" id="rearTeat" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('rearTeat')">
+                                <div class="slider-labels">
+                                    <span>1 - Close</span>
+                                    <span>3 - Intermediate</span>
+                                    <span>5 - Wide</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="rearTeatValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topline Section -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #ddd;">
+                        <h3 style="color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #97bc62;">
+                            4. Topline
+                        </h3>
+                        
+                        <div class="trait-item">
+                            <label for="topline">Topline:</label>
+                            <div class="slider-container">
+                                <input type="range" id="topline" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('topline')">
+                                <div class="slider-labels">
+                                    <span>1 - High Arch</span>
+                                    <span>3 - Level</span>
+                                    <span>5 - Dipped</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="toplineValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Body Condition Score Section -->
+                    <div style="background: white; padding: 25px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #ddd;">
+                        <h3 style="color: #2c5f2d; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #97bc62;">
+                            5. Body Condition Score
+                        </h3>
+                        
+                        <div class="trait-item">
+                            <label for="bodyCondition">Body Condition Score (BCS):</label>
+                            <div class="slider-container">
+                                <input type="range" id="bodyCondition" min="1" max="5" step="0.5" value="3" class="trait-slider" oninput="updateSliderValue('bodyCondition')">
+                                <div class="slider-labels">
+                                    <span>1 - Thin</span>
+                                    <span>3 - Optimal</span>
+                                    <span>5 - Obese</span>
+                                </div>
+                                <div class="slider-value">Score: <strong><span id="bodyConditionValue">3.0</span></strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px;">
+                        <button type="submit" class="btn">Save Traits Evaluation</button>
+                        <button type="reset" class="btn" style="background: #6c757d;" onclick="resetSliders()">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .trait-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .trait-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .trait-item label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        .slider-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .trait-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #dc3545 0%, #ffc107 25%, #28a745 50%, #ffc107 75%, #dc3545 100%);
+            outline: none;
+            -webkit-appearance: none;
+            margin-bottom: 15px;
+        }
+        .trait-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2c5f2d;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .trait-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2c5f2d;
+            cursor: pointer;
+            border: 3px solid white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .slider-labels span {
+            flex: 1;
+            text-align: center;
+        }
+        .slider-labels span:first-child {
+            text-align: left;
+        }
+        .slider-labels span:last-child {
+            text-align: right;
+        }
+        .slider-value {
+            text-align: center;
+            font-size: 18px;
+            color: #2c5f2d;
+            margin-top: 10px;
+        }
+        .slider-value strong {
+            font-size: 24px;
+        }
+    </style>
+
+    <script>
+        function updateSliderValue(sliderId) {
+            const slider = document.getElementById(sliderId);
+            const valueSpan = document.getElementById(sliderId + 'Value');
+            valueSpan.textContent = parseFloat(slider.value).toFixed(1);
+        }
+
+        function resetSliders() {
+            const sliders = document.querySelectorAll('.trait-slider');
+            sliders.forEach(slider => {
+                slider.value = 3;
+                updateSliderValue(slider.id);
+            });
+        }
+
+        // Handle traits form submission
+        document.getElementById('traitsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const traits = {
+                animalId: document.getElementById('traitsAnimalId').value,
+                date: document.getElementById('traitsDate').value,
+                form: {
+                    stature: document.getElementById('stature').value,
+                    chestWidth: document.getElementById('chestWidth').value,
+                    bodyDepth: document.getElementById('bodyDepth').value,
+                    rumpAngle: document.getElementById('rumpAngle').value,
+                    pinWidth: document.getElementById('pinWidth').value
+                },
+                legsAndFeet: {
+                    rearLegs: document.getElementById('rearLegs').value
+                },
+                udder: {
+                    rearUdderWidth: document.getElementById('rearUdderWidth').value,
+                    teatLength: document.getElementById('teatLength').value,
+                    frontTeat: document.getElementById('frontTeat').value,
+                    rearTeat: document.getElementById('rearTeat').value
+                },
+                topline: document.getElementById('topline').value,
+                bodyCondition: document.getElementById('bodyCondition').value
+            };
+
+            alert('Linearized Descriptive Traits Saved!\\n\\nAnimal ID: ' + traits.animalId + 
+                  '\\nDate: ' + traits.date + 
+                  '\\n\\nForm Scores:' +
+                  '\\n- Stature: ' + traits.form.stature +
+                  '\\n- Chest Width: ' + traits.form.chestWidth +
+                  '\\n- Body Depth: ' + traits.form.bodyDepth +
+                  '\\n- Rump Angle: ' + traits.form.rumpAngle +
+                  '\\n- Pin Width: ' + traits.form.pinWidth +
+                  '\\n\\nLegs & Feet:' +
+                  '\\n- Rear Legs: ' + traits.legsAndFeet.rearLegs +
+                  '\\n\\nUdder Scores:' +
+                  '\\n- Rear Udder Width: ' + traits.udder.rearUdderWidth +
+                  '\\n- Teat Length: ' + traits.udder.teatLength +
+                  '\\n- Front Teat: ' + traits.udder.frontTeat +
+                  '\\n- Rear Teat: ' + traits.udder.rearTeat +
+                  '\\n\\nTopline: ' + traits.topline +
+                  '\\nBody Condition Score: ' + traits.bodyCondition);
+        });
+
+        // Set default date to today
+        document.getElementById('traitsDate').valueAsDate = new Date();
+    </script>
+
+    <footer>
+        <p style="margin-bottom: 10px;">This website is a prototype and does not use actual data.</p>
+        <p>&copy; 2024 DA-PCC National Dairy Herd Improvement Program. All rights reserved.</p>
+    </footer>
+
+    <script src="../js/mobile-menu.js"></script>
+</body>
+</html>
